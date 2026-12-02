@@ -123,7 +123,7 @@ try{
   await typography.goto("http://127.0.0.1:"+server.address().port+"/app/index.html");
   await typography.locator("#quickIncome").click();
   await typography.locator("#incomeSourceChoices [data-choice=salary]").click();
-  const themes=await typography.locator("#theme option").evaluateAll(xs=>xs.map(x=>x.value));assert.equal(themes.length,12);
+  const themes=await typography.locator("#theme option").evaluateAll(xs=>xs.map(x=>x.value));assert.equal(themes.length,20);
   for(const style of ["original","glass","android","paper","mono"])for(const theme of themes)for(const mode of ["light","dark"]){
    // Deliberately apply presentation attributes directly in this isolated page to test computed CSS, not settings persistence.
    const result=await typography.evaluate(({style,theme,mode})=>{
@@ -144,7 +144,7 @@ try{
    const result=await typography.evaluate(async({font,family})=>{document.documentElement.dataset.font=font;await document.fonts.ready;return {family:getComputedStyle(document.getElementById("note")).fontFamily,loaded:font==="system"||((await document.fonts.load('400 16px "'+family+'"',"مصاريف")).length>0)};},{font,family});
    assert.ok(result.family.includes(family)&&result.loaded,JSON.stringify(result));
   }
-  assert.equal(contrastMetrics.length,120);await writeFile(join(out,"typography-contrast-metrics.json"),JSON.stringify({engine,scope:"computed CSS solid colors and action gradient endpoints only; not full WCAG certification or physical iPhone",cases:contrastMetrics.length,contrastMetrics},null,2));
+  assert.equal(contrastMetrics.length,200);await writeFile(join(out,"typography-contrast-metrics.json"),JSON.stringify({engine,scope:"computed CSS solid colors and action gradient endpoints only; not full WCAG certification or physical iPhone",cases:contrastMetrics.length,contrastMetrics},null,2));
  }finally{await typography.close();}
  // RC3.26: repeat real navigation and modal actions with every motion preference.
  const motionPage=await context.newPage();const motionMetrics=[];

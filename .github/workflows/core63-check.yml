@@ -1,0 +1,16 @@
+name: Smart Finance 63 isolated verification
+on:
+  push:
+    branches: ['work/masarifi-63-smart-finance']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node core63/tests/bank-sms.test.mjs

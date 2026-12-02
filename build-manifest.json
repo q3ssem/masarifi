@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.27-local-dev",
+  "version": "62.7.0-rc3.33-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -63,8 +63,8 @@
     },
     {
       "path": "app/appearance.mjs",
-      "bytes": 1077,
-      "sha256": "9f1ad10b05870f747db4e9a2a61d7d66c1fcdd350c95f51648332bf4060e7dc9"
+      "bytes": 1170,
+      "sha256": "fd883d94ab85df149f128122c225230e7474689c2da93d163c3f330571ca44b8"
     },
     {
       "path": "app/catalog.mjs",
@@ -75,6 +75,11 @@
       "path": "app/data-center.mjs",
       "bytes": 14514,
       "sha256": "cd5355d7ea4513c089ddbb1319b7bfd0a26bf8e6dab3994ca06f57f137cfdd02"
+    },
+    {
+      "path": "app/glass63.css",
+      "bytes": 16055,
+      "sha256": "5ff6cc917c06bcc2d303ebb422c92982a2518cffbacbaa8d721276ea9cf968e1"
     },
     {
       "path": "app/icon-180.png",
@@ -93,13 +98,13 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 12973,
-      "sha256": "9f4f2b93e87496454d482902de87b59629718554416f0fd7ba4ef0458d373496"
+      "bytes": 13015,
+      "sha256": "b2478d78c21747e78a768bb8f6b871540fe37e40f40cab1ad27af2e05d9e3f27"
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 6384,
-      "sha256": "60b105accdae580e843e6d293f84909fdb023f3e0fe01e3a2755cb1a26407855"
+      "bytes": 6488,
+      "sha256": "f13831cd73266a21f01abc01b34185aa71e214455742694d7dce73cf2e6c9935"
     },
     {
       "path": "app/offline.mjs",
@@ -108,8 +113,8 @@
     },
     {
       "path": "app/themes.css",
-      "bytes": 24703,
-      "sha256": "88d80b26ec8b41e64880bd9d65a4bd4dbd21541103b65cc9d9111d626cefdaad"
+      "bytes": 34398,
+      "sha256": "9735fcf9d7f096a35cf35d256a7f936f06ec36423984119a52bca6a6a10ef6fc"
     },
     {
       "path": "src/association-import.mjs",
@@ -223,8 +228,8 @@
     },
     {
       "path": "src/ui-model.mjs",
-      "bytes": 2512,
-      "sha256": "364e8eda3e5595422fb0c8f11af9fde5bc28fddd42a4bc1fe4623cef6cb73f03"
+      "bytes": 2884,
+      "sha256": "a564960949fe4acb23485fa11418f17d2c5646f62a31250cf58537c746467b0b"
     },
     {
       "path": "src/wallet-import.mjs",
