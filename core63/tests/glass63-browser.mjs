@@ -26,13 +26,13 @@ try{
  await nav("schedule");await submit("obligation",{family:"installment",direction:"out",name:"قسط تجريبي",amt:"250"});
  await nav("plan");await submit("goal",{name:"هدف تجريبي",amt:"1000"});await submit("budget",{category:"food",amt:"500"});
  await nav("wealth");await submit("holding",{name:"صندوق تجريبي",category:"صندوق"});await submit("asset",{name:"أصل تجريبي",amt:"1200"});
- await nav("overview");await page.locator("#view").getByText("راتب تجريبي للزجاج",{exact:true}).waitFor();await page.locator("#view").getByText("مصروف تجريبي للزجاج",{exact:true}).waitFor();
+ await nav("overview");const incomeGroup=page.locator("#view details.home-group").filter({has:page.locator("summary").filter({hasText:"تفاصيل الدخل"})});await incomeGroup.locator("summary").click();assert.equal(await incomeGroup.evaluate(e=>e.open),true);await incomeGroup.getByText("راتب تجريبي للزجاج",{exact:true}).waitFor();await page.locator("#view").getByText("مصروف تجريبي للزجاج",{exact:true}).waitFor();
  const themes=["crystal63","aurora63","sunset63","royal63","emerald63","mono63","neon63","sandglass63"],sections=["overview","cash","schedule","plan","wealth","search","reports"];
  for(const theme of themes)for(const mode of ["light","dark"]){
   await page.setViewportSize({width:390,height:844});await select("theme",theme);await select("mode",mode);
   await page.locator("#settingsPanel").screenshot({path:join(out,theme+"-"+mode+"-settings.png"),animations:"disabled"});await page.locator("#closeSettings").click();
   for(const width of [320,430]){await page.setViewportSize({width,height:844});
-   for(const section of sections){await nav(section);await page.evaluate(()=>{window.scrollTo(0,0);return document.fonts.ready;});
+   for(const section of sections){await nav(section);if(section==="overview"){const group=page.locator("#view details.home-group").filter({has:page.locator("summary").filter({hasText:"تفاصيل الدخل"})});if(!await group.evaluate(e=>e.open))await group.locator("summary").click();await group.getByText("راتب تجريبي للزجاج",{exact:true}).waitFor();}await page.evaluate(()=>{window.scrollTo(0,0);return document.fonts.ready;});
     const result=await page.evaluate(()=>{const h=document.documentElement,body=getComputedStyle(document.body),nav=document.querySelector("#nav"),s=getComputedStyle(nav),visible=e=>e.getClientRects().length>0;
      return {theme:h.dataset.theme,mode:h.dataset.mode,style:h.dataset.style,section:h.dataset.section,background:body.backgroundImage,navBackground:s.backgroundImage,overflow:h.scrollWidth>innerWidth+1,hiddenVisible:[...document.querySelectorAll("[hidden]")].filter(visible).length,short:[...document.querySelectorAll("button,input,select")].filter(e=>visible(e)&&e.getBoundingClientRect().height<43.5).map(e=>e.id||e.className)};});
     assert.equal(result.theme,theme);assert.equal(result.mode,mode);assert.equal(result.style,"glass");assert.equal(result.section,section);assert.ok(result.background.includes("radial-gradient"));assert.ok(!result.overflow&&!result.hiddenVisible&&!result.short.length,JSON.stringify(result));
