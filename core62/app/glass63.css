@@ -1,0 +1,150 @@
+/* Masarifi Glass 63 — shared visual layer. Layout, journal and money untouched. */
+html[data-style="glass"]{
+ --g-h:194;--g-k:167;--g-j:220;--g-s:65%;
+ --g-radius:21px;--g-control:14px;--g-blur:16px;
+ --g-shadow:0 10px 28px -19px color-mix(in srgb,var(--ink) 34%,transparent);
+ --g-highlight:inset 0 1px 0 var(--g-rim);
+ --g-surface:linear-gradient(145deg,var(--g-fill),var(--g-fill2));
+ --g-hero:linear-gradient(135deg,var(--g-hero1),var(--g-hero2),var(--g-fill));
+ --g-action:linear-gradient(120deg,hsl(var(--g-h) var(--g-s) 24%),hsl(var(--g-k) var(--g-s) 23%));
+ --g-income:linear-gradient(125deg,#135a3a,#185851);
+ --g-expense:linear-gradient(125deg,#8c333c,#843b24);
+ --action:var(--g-action);--choice-surface:var(--g-opaque);--choice-ink:var(--ink);--choice-outline:var(--g-edge);
+ --identity-surface:var(--g-opaque);--identity-soft:var(--g-control-fill);--identity-hero:var(--g-hero);
+ --entry-surface:var(--g-opaque);--border:var(--g-edge);
+}
+html[data-style="glass"][data-theme="reef6181"]{--g-h:194;--g-k:167;--g-j:220;--g-s:65%}
+.palette-swatch[data-palette="reef6181"]{background:linear-gradient(125deg,hsl(194 65% 28%),hsl(167 65% 54%),hsl(220 65% 84%))}
+html[data-style="glass"][data-theme="violet6181"]{--g-h:259;--g-k:310;--g-j:215;--g-s:57%}
+.palette-swatch[data-palette="violet6181"]{background:linear-gradient(125deg,hsl(259 57% 28%),hsl(310 57% 54%),hsl(215 57% 84%))}
+html[data-style="glass"][data-theme="citrus6181"]{--g-h:32;--g-k:12;--g-j:45;--g-s:73%}
+.palette-swatch[data-palette="citrus6181"]{background:linear-gradient(125deg,hsl(32 73% 28%),hsl(12 73% 54%),hsl(45 73% 84%))}
+html[data-style="glass"][data-theme="canopy6181"]{--g-h:151;--g-k:96;--g-j:177;--g-s:48%}
+.palette-swatch[data-palette="canopy6181"]{background:linear-gradient(125deg,hsl(151 48% 28%),hsl(96 48% 54%),hsl(177 48% 84%))}
+html[data-style="glass"][data-theme="dawn6181"]{--g-h:339;--g-k:21;--g-j:310;--g-s:55%}
+.palette-swatch[data-palette="dawn6181"]{background:linear-gradient(125deg,hsl(339 55% 28%),hsl(21 55% 54%),hsl(310 55% 84%))}
+html[data-style="glass"][data-theme="polar6181"]{--g-h:218;--g-k:265;--g-j:183;--g-s:58%}
+.palette-swatch[data-palette="polar6181"]{background:linear-gradient(125deg,hsl(218 58% 28%),hsl(265 58% 54%),hsl(183 58% 84%))}
+html[data-style="glass"][data-theme="sand62"]{--g-h:37;--g-k:24;--g-j:48;--g-s:42%}
+.palette-swatch[data-palette="sand62"]{background:linear-gradient(125deg,hsl(37 42% 28%),hsl(24 42% 54%),hsl(48 42% 84%))}
+html[data-style="glass"][data-theme="jade62"]{--g-h:169;--g-k:132;--g-j:195;--g-s:48%}
+.palette-swatch[data-palette="jade62"]{background:linear-gradient(125deg,hsl(169 48% 28%),hsl(132 48% 54%),hsl(195 48% 84%))}
+html[data-style="glass"][data-theme="sapphire62"]{--g-h:222;--g-k:196;--g-j:251;--g-s:64%}
+.palette-swatch[data-palette="sapphire62"]{background:linear-gradient(125deg,hsl(222 64% 28%),hsl(196 64% 54%),hsl(251 64% 84%))}
+html[data-style="glass"][data-theme="berry62"]{--g-h:286;--g-k:332;--g-j:244;--g-s:49%}
+.palette-swatch[data-palette="berry62"]{background:linear-gradient(125deg,hsl(286 49% 28%),hsl(332 49% 54%),hsl(244 49% 84%))}
+html[data-style="glass"][data-theme="copper62"]{--g-h:19;--g-k:43;--g-j:349;--g-s:55%}
+.palette-swatch[data-palette="copper62"]{background:linear-gradient(125deg,hsl(19 55% 28%),hsl(43 55% 54%),hsl(349 55% 84%))}
+html[data-style="glass"][data-theme="graphite62"]{--g-h:215;--g-k:190;--g-j:240;--g-s:12%}
+.palette-swatch[data-palette="graphite62"]{background:linear-gradient(125deg,hsl(215 12% 28%),hsl(190 12% 54%),hsl(240 12% 84%))}
+html[data-style="glass"][data-theme="crystal63"]{--g-h:211;--g-k:183;--g-j:244;--g-s:76%}
+.palette-swatch[data-palette="crystal63"]{background:linear-gradient(125deg,hsl(211 76% 28%),hsl(183 76% 54%),hsl(244 76% 84%))}
+html[data-style="glass"][data-theme="aurora63"]{--g-h:162;--g-k:195;--g-j:112;--g-s:65%}
+.palette-swatch[data-palette="aurora63"]{background:linear-gradient(125deg,hsl(162 65% 28%),hsl(195 65% 54%),hsl(112 65% 84%))}
+html[data-style="glass"][data-theme="sunset63"]{--g-h:343;--g-k:28;--g-j:310;--g-s:72%}
+.palette-swatch[data-palette="sunset63"]{background:linear-gradient(125deg,hsl(343 72% 28%),hsl(28 72% 54%),hsl(310 72% 84%))}
+html[data-style="glass"][data-theme="royal63"]{--g-h:263;--g-k:222;--g-j:310;--g-s:66%}
+.palette-swatch[data-palette="royal63"]{background:linear-gradient(125deg,hsl(263 66% 28%),hsl(222 66% 54%),hsl(310 66% 84%))}
+html[data-style="glass"][data-theme="emerald63"]{--g-h:151;--g-k:43;--g-j:184;--g-s:64%}
+.palette-swatch[data-palette="emerald63"]{background:linear-gradient(125deg,hsl(151 64% 28%),hsl(43 64% 54%),hsl(184 64% 84%))}
+html[data-style="glass"][data-theme="mono63"]{--g-h:213;--g-k:190;--g-j:225;--g-s:18%}
+.palette-swatch[data-palette="mono63"]{background:linear-gradient(125deg,hsl(213 18% 28%),hsl(190 18% 54%),hsl(225 18% 84%))}
+html[data-style="glass"][data-theme="neon63"]{--g-h:252;--g-k:179;--g-j:318;--g-s:78%}
+.palette-swatch[data-palette="neon63"]{background:linear-gradient(125deg,hsl(252 78% 28%),hsl(179 78% 54%),hsl(318 78% 84%))}
+html[data-style="glass"][data-theme="sandglass63"]{--g-h:35;--g-k:18;--g-j:51;--g-s:46%}
+.palette-swatch[data-palette="sandglass63"]{background:linear-gradient(125deg,hsl(35 46% 28%),hsl(18 46% 54%),hsl(51 46% 84%))}
+
+html[data-style="glass"][data-mode="light"]{
+ --g-base:hsl(var(--g-h) 38% 94%);--g-orb1:hsl(var(--g-h) var(--g-s) 75%);--g-orb2:hsl(var(--g-k) var(--g-s) 77%);--g-orb3:hsl(var(--g-j) 64% 87%);
+ --g-fill:hsl(var(--g-h) 68% 99% / .89);--g-fill2:hsl(var(--g-k) 55% 95% / .84);
+ --g-opaque:hsl(var(--g-h) 45% 98%);--g-control-fill:hsl(var(--g-k) 35% 94%);--g-edge:hsl(var(--g-h) 26% 71%);--g-rim:#ffffffdb;
+ --g-hero1:hsl(var(--g-h) 76% 88%);--g-hero2:hsl(var(--g-k) 62% 91%);
+ --ink:#142638;--muted:#405468;--accent:hsl(var(--g-h) 65% 27%);--positive:#12643a;--negative:#9a2433;
+}
+html[data-style="glass"][data-mode="dark"]{
+ --g-base:hsl(var(--g-h) 32% 10%);--g-orb1:hsl(var(--g-h) 55% 25%);--g-orb2:hsl(var(--g-k) 48% 22%);--g-orb3:hsl(var(--g-j) 48% 23%);
+ --g-fill:hsl(var(--g-h) 31% 19% / .94);--g-fill2:hsl(var(--g-k) 25% 22% / .90);
+ --g-opaque:hsl(var(--g-h) 24% 19%);--g-control-fill:hsl(var(--g-k) 23% 25%);--g-edge:hsl(var(--g-h) 19% 41%);--g-rim:#ffffff25;
+ --g-hero1:hsl(var(--g-h) 42% 24%);--g-hero2:hsl(var(--g-k) 33% 24%);
+ --ink:#f4f6fb;--muted:#cbd7e5;--accent:hsl(var(--g-h) 70% 85%);--positive:#a4f4c0;--negative:#ffb5bc;
+}
+html[data-style="glass"][data-theme][data-mode]{
+ --page:radial-gradient(ellipse at 92% 0%,var(--g-orb1),transparent 55%),radial-gradient(ellipse at 4% 32%,var(--g-orb2),transparent 51%),radial-gradient(ellipse at 85% 86%,var(--g-orb3),transparent 56%),var(--g-base);
+ --panel:var(--g-surface);
+ --action:var(--g-action);--border:var(--g-edge);--identity-surface:var(--g-opaque);--identity-soft:var(--g-control-fill);
+}
+html[data-style="glass"] body{background:var(--page);background-color:var(--g-base);min-height:100dvh;color:var(--ink)}
+/* Structural panels across all seven sections; one glass layer per container, not per list row. */
+html[data-style="glass"][data-layout] :is(.panel,.top,.metric,.hero,.identity-hero,.report-hero,.wealth-hero,.home-rows,.expense-day,.financial-rows,.finance-card,.search-card,.search-results,.wealth-history,.home-link,.section-actions,.notice,.entry-notice),html[data-style="glass"] #view>.line{
+ background:var(--g-opaque);background:var(--g-surface);color:var(--ink);border:1px solid var(--g-edge);border-radius:var(--g-radius);box-shadow:var(--g-highlight),var(--g-shadow)
+}
+html[data-style="glass"][data-layout] :is(.identity-hero,.report-hero,.wealth-hero){background:var(--g-hero);padding:17px}
+html[data-style="glass"] .hero:not(.identity-hero){background:var(--g-hero);color:var(--ink)}
+html[data-style="glass"] :is(.hero,.identity-hero) small{color:var(--muted)}
+html[data-style="glass"] :is(.home-row,.search-result,.financial-rows>.line,.wealth-history .line){background:transparent;box-shadow:none;border-radius:0;border-color:var(--g-edge)}
+html[data-style="glass"] .home-group>.home-rows:has(.expense-day){background:none;border:0;box-shadow:none;padding:0}
+html[data-style="glass"] details.home-group{background:none;border:0;box-shadow:none}
+html[data-style="glass"] #view{background:none;box-shadow:none}
+html[data-style="glass"] :is(.finance-card,.metric)>.finance-card-head{min-inline-size:0}
+html[data-style="glass"] :is(.identity-metric,.finance-card) .choice-icon{background:color-mix(in srgb,var(--tile-color) 15%,var(--g-opaque))}
+html[data-style="glass"] :is(.top,#nav,.bottom-sheet){background:var(--g-opaque);border:1px solid var(--g-edge);box-shadow:var(--g-highlight),var(--g-shadow)}
+html[data-style="glass"] .top{border-radius:var(--g-radius);padding:12px}
+html[data-style="glass"] .months{background:var(--g-control-fill);border-radius:var(--g-control);box-shadow:none}
+html[data-style="glass"] #nav{border-radius:19px;gap:5px;padding:5px}
+html[data-style="glass"] #nav button{color:var(--ink);background:transparent;border-radius:12px}
+html[data-style="glass"] #nav button[aria-current="page"]{background:var(--g-action);color:#fff;border-radius:12px}
+html[data-style="glass"] :is(.bottom-sheet,#entryDialog){background:var(--g-opaque);border-radius:25px 25px 0 0;border-bottom:0}
+html[data-style="glass"] .bottom-sheet::backdrop{background:#09132180}
+html[data-style="glass"] .entry-sheet #editor{background:transparent;box-shadow:none;border:0}
+html[data-style="glass"] .entry-sheet :is(.editor-head,.entry-submit),html[data-style="glass"] .settings-sheet>.editor-head{background:var(--g-opaque);border-color:var(--g-edge)}
+html[data-style="glass"] :is(.settings-row,.hub-tile,.operation-tile,.appearance-choice,.choice-chip,.search-filter,.report-tool:last-child,.account-card .finance-action,.budget-card .finance-action,.holding-card .finance-action,.asset-card .finance-action,.icon-btn){
+ background:var(--g-control-fill);color:var(--ink);border:1px solid var(--g-edge);border-radius:var(--g-control);box-shadow:var(--g-highlight)
+}
+html[data-style="glass"] :is(.settings-row,.hub-tile,.operation-tile,.appearance-choice,.choice-chip){min-width:0;overflow-wrap:anywhere}
+html[data-style="glass"][data-layout="classic"] .legacy-hub .more-nav{background:transparent;border:0;gap:8px!important;overflow:visible;box-shadow:none}
+html[data-style="glass"][data-layout="classic"] .legacy-hub .more-nav .hub-tile{background:var(--g-control-fill);border:1px solid var(--g-edge);border-radius:var(--g-control);box-shadow:none}
+html[data-style="glass"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--g-control-fill);color:var(--ink);border:1px solid var(--g-edge);border-radius:var(--g-control);box-shadow:var(--g-highlight);min-inline-size:0}
+html[data-style="glass"] .search-bar{background:var(--g-control-fill);border-color:var(--g-edge);border-radius:var(--g-control)}
+html[data-style="glass"] .search-bar #searchQuery{background:transparent;border:0;box-shadow:none}
+html[data-style="glass"] .entry-sheet #fields #amt{background:var(--g-hero);border-color:var(--g-edge);color:var(--ink);border-radius:17px}
+html[data-style="glass"] :is(button[type=submit],.finance-action,.report-tool:first-child,.operation-picker-trigger,.brand .logo){background:var(--g-action);color:#fff;border-color:transparent;border-radius:var(--g-control)}
+html[data-style="glass"] :is(.quick-bar #quickIncome,.quick-bar #quickExpense){background:var(--g-income);color:#fff;border:0;border-radius:var(--g-control);min-height:52px}
+html[data-style="glass"] .quick-bar #quickExpense{background:var(--g-expense)}
+html[data-style="glass"] :is(.choice-chip,.appearance-choice,.search-filter,.operation-tile)[aria-pressed=true]{background:var(--g-action);color:#fff;border-color:transparent;box-shadow:inset 0 0 0 1px #ffffff80}
+html[data-style="glass"] :is(.choice-chip,.appearance-choice,.search-filter,.operation-tile)[aria-pressed=true] .choice-icon:not(.palette-swatch){color:#fff}
+html[data-style="glass"] :is(.choice-chip,.appearance-choice)[aria-pressed=true]::after{color:#fff}
+html[data-style="glass"] .appearance-theme .appearance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-style="glass"] .appearance-theme .appearance-choice{min-height:84px;padding:9px 8px;gap:6px}
+html[data-style="glass"] .appearance-choice .palette-swatch{width:100%;max-width:100%;height:36px;border-radius:9px;border:1px solid #ffffff70}
+html[data-style="glass"] :is(.home-row-value.income,.positive){color:var(--positive)}
+html[data-style="glass"] :is(.negative,.identity-hero .hero-total.negative){color:var(--negative)}
+html[data-style="glass"] :is(button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-style="glass"] .finance-card progress{accent-color:var(--tile-color)}
+/* Only three chrome layers get real blur. Never nest blur on cards, chips or inputs. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html[data-style="glass"] :is(.top,#nav,.bottom-sheet){background:var(--g-surface);backdrop-filter:blur(var(--g-blur)) saturate(130%);-webkit-backdrop-filter:blur(var(--g-blur)) saturate(130%)}
+ html[data-style="glass"] .months{backdrop-filter:none;-webkit-backdrop-filter:none}
+ html[data-style="glass"] .bottom-sheet #editor{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ html[data-style="glass"] :is(.top,#nav,.bottom-sheet,.panel,.metric,.finance-card,.home-rows,.expense-day,.financial-rows,.search-card,.search-results,.wealth-history,.home-link,.notice,.entry-notice){background:var(--g-opaque);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){html[data-style="glass"] *{animation:none!important;transition:none!important}}
+@media(max-width:360px){html[data-style="glass"]{--g-radius:16px;--g-control:12px;--g-blur:10px}html[data-style="glass"] .top{padding:9px}html[data-style="glass"] :is(.identity-hero,.report-hero,.wealth-hero){padding:13px}}
+@media print{html[data-style="glass"] :is(body,.panel,.hero,.finance-card,.metric,.financial-rows,.home-rows,.expense-day,.search-card,.search-results){background:white!important;color:#111!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* Preserve HTML hidden contract, including hidden native selects behind chip grids. */
+html[data-style="glass"] [hidden]{display:none!important}
+
+/* Specific component cascade: inline forms, quick controls and readable modal content. */
+html[data-style="glass"] .entry-sheet{--entry-surface:var(--g-opaque)}
+html[data-style="glass"] .entry-sheet #fields>label>:is(input,select):not(#amt){background:var(--g-control-fill);color:var(--ink);border-color:var(--g-edge);border-radius:var(--g-control)}
+html[data-style="glass"] .entry-sheet .choice-grid .choice-chip[aria-pressed=false]{background:var(--g-control-fill);color:var(--ink);border-color:var(--g-edge)}
+html[data-style="glass"] .entry-sheet .choice-grid .choice-chip[aria-pressed=true]{background:var(--g-action);color:#fff;border-color:transparent}
+html[data-style="glass"][data-layout] :is(.quick-bar #quickIncome,.quick-bar #quickExpense){background:var(--g-income);color:#fff;border-color:transparent}
+html[data-style="glass"][data-layout] .quick-bar #quickExpense{background:var(--g-expense)}
+html[data-style="glass"] .entry-sheet .entry-submit>button{background:var(--g-action);color:#fff}
+@media(max-width:360px){html[data-style="glass"][data-layout] :is(.identity-hero,.report-hero,.wealth-hero){padding:13px}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ html[data-style="glass"][data-layout] :is(.panel,.metric,.home-rows,.expense-day,.financial-rows,.finance-card,.search-card,.search-results,.wealth-history,.home-link,.notice,.entry-notice){background:var(--g-opaque);box-shadow:none}
+ html[data-style="glass"] #view>.line{background:var(--g-opaque);box-shadow:none}
+}

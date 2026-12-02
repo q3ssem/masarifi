@@ -1,0 +1,57 @@
+name: Glass 63 full app verification
+on:
+  push:
+    branches: ['work/masarifi-63-glass']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node core63/tests/bank-sms.test.mjs
+      - run: node core63/tests/glass63.test.mjs
+      - run: node core62/scripts/check-clean-app.mjs
+      - run: |
+          set -euo pipefail
+          for f in core62/tests/*.test.mjs; do node "$f"; done
+      - run: node core62/scripts/build-clean-release.mjs
+      - run: node core62/tests/package-integrity.mjs dist/masarifi62-pre-rc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: masarifi-glass63-package
+          path: dist/masarifi62-pre-rc/
+          if-no-files-found: error
+  glass-browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node core63/tests/glass63-browser.mjs
+        env:
+          BROWSER_ENGINE: ${{ matrix.engine }}
+      - run: node core62/tests/browser-release.mjs
+        env:
+          BROWSER_ENGINE: ${{ matrix.engine }}
+      - run: node core62/tests/offline-release.mjs
+        env:
+          BROWSER_ENGINE: ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glass63-${{ matrix.engine }}
+          path: dist/glass63-${{ matrix.engine }}/
+          if-no-files-found: warn
