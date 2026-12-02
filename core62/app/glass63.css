@@ -75,10 +75,10 @@ html[data-style="glass"][data-theme][data-mode]{
 }
 html[data-style="glass"] body{background:var(--page);background-color:var(--g-base);min-height:100dvh;color:var(--ink)}
 /* Structural panels across all seven sections; one glass layer per container, not per list row. */
-html[data-style="glass"] :is(.panel,.top,.metric,.hero,.identity-hero,.report-hero,.wealth-hero,.home-rows,.expense-day,.financial-rows,.finance-card,.search-card,.search-results,.wealth-history,.home-link,.section-actions,#view>.line,.notice,.entry-notice){
+html[data-style="glass"][data-layout] :is(.panel,.top,.metric,.hero,.identity-hero,.report-hero,.wealth-hero,.home-rows,.expense-day,.financial-rows,.finance-card,.search-card,.search-results,.wealth-history,.home-link,.section-actions,.notice,.entry-notice),html[data-style="glass"] #view>.line{
  background:var(--g-opaque);background:var(--g-surface);color:var(--ink);border:1px solid var(--g-edge);border-radius:var(--g-radius);box-shadow:var(--g-highlight),var(--g-shadow)
 }
-html[data-style="glass"] :is(.identity-hero,.report-hero,.wealth-hero){background:var(--g-hero);padding:17px}
+html[data-style="glass"][data-layout] :is(.identity-hero,.report-hero,.wealth-hero){background:var(--g-hero);padding:17px}
 html[data-style="glass"] .hero:not(.identity-hero){background:var(--g-hero);color:var(--ink)}
 html[data-style="glass"] :is(.hero,.identity-hero) small{color:var(--muted)}
 html[data-style="glass"] :is(.home-row,.search-result,.financial-rows>.line,.wealth-history .line){background:transparent;box-shadow:none;border-radius:0;border-color:var(--g-edge)}
@@ -134,3 +134,17 @@ html[data-style="glass"] .finance-card progress{accent-color:var(--tile-color)}
 @media print{html[data-style="glass"] :is(body,.panel,.hero,.finance-card,.metric,.financial-rows,.home-rows,.expense-day,.search-card,.search-results){background:white!important;color:#111!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 /* Preserve HTML hidden contract, including hidden native selects behind chip grids. */
 html[data-style="glass"] [hidden]{display:none!important}
+
+/* Specific component cascade: inline forms, quick controls and readable modal content. */
+html[data-style="glass"] .entry-sheet{--entry-surface:var(--g-opaque)}
+html[data-style="glass"] .entry-sheet #fields>label>:is(input,select):not(#amt){background:var(--g-control-fill);color:var(--ink);border-color:var(--g-edge);border-radius:var(--g-control)}
+html[data-style="glass"] .entry-sheet .choice-grid .choice-chip[aria-pressed=false]{background:var(--g-control-fill);color:var(--ink);border-color:var(--g-edge)}
+html[data-style="glass"] .entry-sheet .choice-grid .choice-chip[aria-pressed=true]{background:var(--g-action);color:#fff;border-color:transparent}
+html[data-style="glass"][data-layout] :is(.quick-bar #quickIncome,.quick-bar #quickExpense){background:var(--g-income);color:#fff;border-color:transparent}
+html[data-style="glass"][data-layout] .quick-bar #quickExpense{background:var(--g-expense)}
+html[data-style="glass"] .entry-sheet .entry-submit>button{background:var(--g-action);color:#fff}
+@media(max-width:360px){html[data-style="glass"][data-layout] :is(.identity-hero,.report-hero,.wealth-hero){padding:13px}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ html[data-style="glass"][data-layout] :is(.panel,.metric,.home-rows,.expense-day,.financial-rows,.finance-card,.search-card,.search-results,.wealth-history,.home-link,.notice,.entry-notice){background:var(--g-opaque);box-shadow:none}
+ html[data-style="glass"] #view>.line{background:var(--g-opaque);box-shadow:none}
+}
