@@ -1,0 +1,78 @@
+name: Masarifi independent recovery archive
+on:
+  push:
+    branches: ['backup/masarifi-drive-20261203']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export pinned source and complete branch history
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovery/source recovery/history recovery/rollback recovery/guide
+          git archive --format=zip --prefix=masarifi/ -o recovery/source/MASARIFI_RC3.33_FULL_SOURCE.zip f3fcf97aaf202ca10a123c7f52042a8821c6598a
+          git archive --format=zip --prefix=masarifi-rc3.27/ -o recovery/rollback/MASARIFI_RC3.27_ROLLBACK.zip fc3bb642801ec6da882102c6645842fc0b7c7a0b
+          git for-each-ref --format='%(refname) %(objectname)' refs/remotes/origin/ refs/tags/ > recovery/guide/GIT_REFS.txt
+          while read -r ref sha; do
+            case "$ref" in
+              refs/remotes/origin/HEAD|refs/remotes/origin/backup/masarifi-drive-20261203) continue ;;
+              refs/remotes/origin/*) git update-ref "refs/heads/${ref#refs/remotes/origin/}" "$sha" ;;
+            esac
+          done < recovery/guide/GIT_REFS.txt
+          git bundle create recovery/history/MASARIFI_ALL_GIT_HISTORY.bundle --branches --tags
+          git bundle verify recovery/history/MASARIFI_ALL_GIT_HISTORY.bundle
+          git clone --mirror recovery/history/MASARIFI_ALL_GIT_HISTORY.bundle "$RUNNER_TEMP/masarifi-restored.git"
+          git -C "$RUNNER_TEMP/masarifi-restored.git" fsck --full
+          test "$(git -C "$RUNNER_TEMP/masarifi-restored.git" rev-parse refs/heads/main)" = "f3fcf97aaf202ca10a123c7f52042a8821c6598a"
+          git -C "$RUNNER_TEMP/masarifi-restored.git" show-ref > recovery/guide/RESTORED_REFS.txt
+          git ls-tree -r f3fcf97aaf202ca10a123c7f52042a8821c6598a > recovery/guide/MAIN_TREE.txt
+          git show f3fcf97aaf202ca10a123c7f52042a8821c6598a:build-manifest.json > recovery/guide/build-manifest.json
+          cat > recovery/guide/START_HERE_AR.md <<'EOF'
+          # مصاريف — حزمة الاستعادة المستقلة
+          تاريخ النسخة: 2026-12-03
+          الإصدار المنشور: Glass 63 / RC3.33 (62.7.0-rc3.33-local-dev)
+          المستودع: https://github.com/q3ssem/masarifi
+          الموقع: https://q3ssem.github.io/masarifi/app/index.html
+          main: f3fcf97aaf202ca10a123c7f52042a8821c6598a
+          تطوير الزجاج: 37d5eeb7492111804b4643eb4ef803fdeb6f4257
+          Smart Finance SF-01: 975cd0a0a5e722e2269fb6e9d29609b2ba2cce03
+          الرجوع RC3.27: fc3bb642801ec6da882102c6645842fc0b7c7a0b
+          ## الاستعادة
+          فك ضغط FULL_SOURCE؛ يحوي app وsrc للتشغيل وcore62 للتطوير ومحرك core63 التجريبي والاختبارات وlegacy-61.8.1 وملفات GitHub Actions.
+          سجل Git الكامل داخل ALL_GIT_HISTORY.bundle؛ استعده بالأمر git clone --mirror MASARIFI_ALL_GIT_HISTORY.bundle masarifi.git ثم git fsck --full. يحتوي على الفروع والعلامات التي كانت موجودة عند النسخ، وليس أسرار GitHub أو إعدادات حسابه أو Issues.
+          للبناء: Node.js 22، ثم node core62/scripts/build-clean-release.mjs dist/masarifi62-pre-rc ثم node core62/scripts/verify-local-release.mjs dist/masarifi62-pre-rc. افتح app/index.html عبر HTTPS أو localhost. لا ترفع بيانات مستخدم حقيقية إلى المستودع.
+          ## الحالة
+          الهوية الزجاجية 20 لوحة لونية، الوضعان الفاتح والداكن. SF-01 محرك معاينة رسائل بنكية منفصل، لا تسجيل خلفي تلقائي. بقية مراحل Smart Finance غير منفذة. لا تغيير في المحرك المالي أو التخزين.
+          النشر للتجربة وليس اعتمادا نهائيا. راجع نتائج الفحوص على GitHub قبل أي نشر جديد. لا توجد نسخة من بيانات المستخدم الموجودة في خزنة المتصفح ضمن الكود. صدّر النسخة الاحتياطية المشفرة من التطبيق نفسه إن كنت قد بدأت تسجيل بياناتك، واحتفظ بكلمة المرور بشكل مستقل وآمن.
+          EOF
+          (cd recovery && sha256sum source/*.zip history/*.bundle rollback/*.zip guide/*.txt guide/*.json guide/*.md > SHA256SUMS.txt)
+          cp recovery/SHA256SUMS.txt recovery/guide/SHA256SUMS.txt
+          du -h recovery/source/* recovery/history/* recovery/rollback/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MASARIFI-01-FULL-SOURCE
+          path: recovery/source/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MASARIFI-02-GIT-HISTORY
+          path: recovery/history/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MASARIFI-03-ROLLBACK
+          path: recovery/rollback/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MASARIFI-04-RESTORE-GUIDE
+          path: recovery/guide/
+          if-no-files-found: error
