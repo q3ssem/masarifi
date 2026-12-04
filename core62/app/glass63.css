@@ -165,3 +165,16 @@ html[data-style="glass"] .life-tile{background:color-mix(in srgb,var(--tile-colo
 .life-calendar-count{font-size:10px;color:inherit;line-height:1}
 .life-calendar-day:focus-visible,.life-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:360px){.life-calendar-grid{gap:3px}.life-calendar-day{padding:2px 0;border-radius:8px}}
+
+/* Life Design phase 03: cash navigation, movement details and search presets. */
+.cash-tabs,.search-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.cash-tab,.search-presets button{min-width:0;min-height:44px;padding:6px 3px;font-size:12px;white-space:normal;overflow-wrap:anywhere;background:var(--identity-soft);color:var(--ink);border:1px solid var(--border);border-radius:12px}
+.cash-tab[aria-pressed=true]{background:var(--action);color:#fff;border-color:transparent}
+.cash-movements{display:grid;gap:6px;min-width:0}
+.cash-movement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px 10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--identity-surface);min-width:0}
+.cash-movement-label{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.cash-movement-label small{color:var(--muted);font-size:12px}.cash-movement-amount{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:14px}.cash-edit{grid-column:1/-1;justify-self:start;min-height:44px;background:var(--identity-soft);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:6px 14px}
+html[data-style="glass"] :is(.cash-tab,.search-presets button,.cash-edit){background:var(--g-control-fill);color:var(--ink);border-color:var(--g-edge)}
+html[data-style="glass"] .cash-tab[aria-pressed=true]{background:var(--g-action);color:#fff;border-color:transparent}
+html[data-style="glass"] .cash-movement{background:var(--g-opaque);background:var(--g-surface);border-color:var(--g-edge)}
+@media(max-width:360px){.cash-movement{padding:8px;gap:4px 6px}.cash-movement-amount{font-size:12px}}
+@media(prefers-reduced-transparency:reduce){html[data-style="glass"] .cash-movement{background:var(--g-opaque)}}
