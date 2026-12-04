@@ -6,3 +6,7 @@ RC3.34 run 47295883474 passed unit, Chromium and WebKit. Six disjoint life group
 
 ## RC3.36 candidate — phase 03
 Cash view has presentation-only All / Accounts / Activity tabs; no balance or accounting changes. Active account cards can open an expense with the selected account prefilled; existing movement rows expose edit for non-voided record movements. Editing now synchronizes category and income-source chips after loading a different record. Search offers selected-month, today, and reset shortcuts using the existing search model. Existing dates/status and pagination retained. Browser regression covers the tabs, prefilled account, edit amount/category, search and reset. Main and backup unchanged. Package version remains RC3.35 pending candidate verification and release stamping. No new ledger/storage logic.
+
+
+## RC3.37 candidate — Smart Finance phase 02
+Promotes the previously tested conservative bank SMS parser into core62, with core63 re-exporting the same source to keep one implementation. Local preview, explicit confirmation, rejection of OTP and unsupported/ambiguous operations, cleared raw text, SHA-256 sender/reference identity when available, and existing duplicate guard. Account/category remain user-selected. No bank connection, background import, raw SMS persistence or new storage schema. Browser fixture verifies blocked OTP, no write on preview, and reviewed write. Existing RC3.36 candidate checks still pending at development time; no main or backup changes. Version remains RC3.35 until approved release.
