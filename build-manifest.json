@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.33-local-dev",
+  "version": "62.7.0-rc3.38-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -48,13 +48,13 @@
     },
     {
       "path": "app/app.css",
-      "bytes": 77886,
-      "sha256": "9e7692f0822da28d22ce9c93a224607717b377aba18f22660c8935508cd18c47"
+      "bytes": 76357,
+      "sha256": "ee274381d2a0e0c9bfefb5ace601388f07358841f3710fbbb2fc6f9ef3160cd0"
     },
     {
       "path": "app/app.mjs",
-      "bytes": 75588,
-      "sha256": "8f10f27d1fbd78d53c95d2453b6acbadb9d565375eeffb545a07da2d53eaf30f"
+      "bytes": 89441,
+      "sha256": "21fab30e06886b067959302785941cf736fd3dfa4c3993b5974ab402b0ea304c"
     },
     {
       "path": "app/app.webmanifest",
@@ -64,7 +64,7 @@
     {
       "path": "app/appearance.mjs",
       "bytes": 1170,
-      "sha256": "fd883d94ab85df149f128122c225230e7474689c2da93d163c3f330571ca44b8"
+      "sha256": "affda448b67575529e4f3d65f0b9b215fa78dfbef4b14564f71c4875e8860904"
     },
     {
       "path": "app/catalog.mjs",
@@ -78,8 +78,8 @@
     },
     {
       "path": "app/glass63.css",
-      "bytes": 16055,
-      "sha256": "5ff6cc917c06bcc2d303ebb422c92982a2518cffbacbaa8d721276ea9cf968e1"
+      "bytes": 20675,
+      "sha256": "9676b2d1969aefc485e916d8f4cd189b60fbbb3d955a099ae7bb1334a9b40750"
     },
     {
       "path": "app/icon-180.png",
@@ -99,12 +99,12 @@
     {
       "path": "app/index.html",
       "bytes": 13015,
-      "sha256": "b2478d78c21747e78a768bb8f6b871540fe37e40f40cab1ad27af2e05d9e3f27"
+      "sha256": "f54434ac76741e95a3bdfc00edf32701bbba0d8dbb0cf05b952e51a577c64d29"
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 6488,
-      "sha256": "f13831cd73266a21f01abc01b34185aa71e214455742694d7dce73cf2e6c9935"
+      "bytes": 6700,
+      "sha256": "5c121298b57848311c8a881652076ee4f348539c1787d5a758d3a1c3988f759e"
     },
     {
       "path": "app/offline.mjs",
@@ -113,8 +113,8 @@
     },
     {
       "path": "app/themes.css",
-      "bytes": 34398,
-      "sha256": "9735fcf9d7f096a35cf35d256a7f936f06ec36423984119a52bca6a6a10ef6fc"
+      "bytes": 9812,
+      "sha256": "48d11126b7213f597f9bef84919fe04b5ffd2a253006f7f95928321a665f5788"
     },
     {
       "path": "src/association-import.mjs",
@@ -125,6 +125,11 @@
       "path": "src/autosave.mjs",
       "bytes": 1189,
       "sha256": "4cdfe3b166d756ba0fc7441cf593e757c50863f8b06069e4e52fe7fd8501718c"
+    },
+    {
+      "path": "src/bank-sms.mjs",
+      "bytes": 6526,
+      "sha256": "ebbe20b98a742799453ee923e43494defab3c442568f771c33745a4d498364a2"
     },
     {
       "path": "src/debt-planning.mjs",
@@ -175,6 +180,11 @@
       "path": "src/legacy-import.mjs",
       "bytes": 18248,
       "sha256": "d96a3ce53b6e60f7c3db1b476135b55f6bd63b5e9280336c5fbbaaf49b1d80a0"
+    },
+    {
+      "path": "src/life-model.mjs",
+      "bytes": 5134,
+      "sha256": "0d769a84e22499cf2b0d55befa5ca836c2df73389b5c0ef7919980d1f05a6653"
     },
     {
       "path": "src/money.mjs",
@@ -228,8 +238,8 @@
     },
     {
       "path": "src/ui-model.mjs",
-      "bytes": 2884,
-      "sha256": "a564960949fe4acb23485fa11418f17d2c5646f62a31250cf58537c746467b0b"
+      "bytes": 2306,
+      "sha256": "30a45382ea481559d8a0c79dec264529a1c8f9e1f717f264fbbe116e12ad5e94"
     },
     {
       "path": "src/wallet-import.mjs",

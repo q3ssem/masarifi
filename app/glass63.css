@@ -13,30 +13,6 @@ html[data-style="glass"]{
  --identity-surface:var(--g-opaque);--identity-soft:var(--g-control-fill);--identity-hero:var(--g-hero);
  --entry-surface:var(--g-opaque);--border:var(--g-edge);
 }
-html[data-style="glass"][data-theme="reef6181"]{--g-h:194;--g-k:167;--g-j:220;--g-s:65%}
-.palette-swatch[data-palette="reef6181"]{background:linear-gradient(125deg,hsl(194 65% 28%),hsl(167 65% 54%),hsl(220 65% 84%))}
-html[data-style="glass"][data-theme="violet6181"]{--g-h:259;--g-k:310;--g-j:215;--g-s:57%}
-.palette-swatch[data-palette="violet6181"]{background:linear-gradient(125deg,hsl(259 57% 28%),hsl(310 57% 54%),hsl(215 57% 84%))}
-html[data-style="glass"][data-theme="citrus6181"]{--g-h:32;--g-k:12;--g-j:45;--g-s:73%}
-.palette-swatch[data-palette="citrus6181"]{background:linear-gradient(125deg,hsl(32 73% 28%),hsl(12 73% 54%),hsl(45 73% 84%))}
-html[data-style="glass"][data-theme="canopy6181"]{--g-h:151;--g-k:96;--g-j:177;--g-s:48%}
-.palette-swatch[data-palette="canopy6181"]{background:linear-gradient(125deg,hsl(151 48% 28%),hsl(96 48% 54%),hsl(177 48% 84%))}
-html[data-style="glass"][data-theme="dawn6181"]{--g-h:339;--g-k:21;--g-j:310;--g-s:55%}
-.palette-swatch[data-palette="dawn6181"]{background:linear-gradient(125deg,hsl(339 55% 28%),hsl(21 55% 54%),hsl(310 55% 84%))}
-html[data-style="glass"][data-theme="polar6181"]{--g-h:218;--g-k:265;--g-j:183;--g-s:58%}
-.palette-swatch[data-palette="polar6181"]{background:linear-gradient(125deg,hsl(218 58% 28%),hsl(265 58% 54%),hsl(183 58% 84%))}
-html[data-style="glass"][data-theme="sand62"]{--g-h:37;--g-k:24;--g-j:48;--g-s:42%}
-.palette-swatch[data-palette="sand62"]{background:linear-gradient(125deg,hsl(37 42% 28%),hsl(24 42% 54%),hsl(48 42% 84%))}
-html[data-style="glass"][data-theme="jade62"]{--g-h:169;--g-k:132;--g-j:195;--g-s:48%}
-.palette-swatch[data-palette="jade62"]{background:linear-gradient(125deg,hsl(169 48% 28%),hsl(132 48% 54%),hsl(195 48% 84%))}
-html[data-style="glass"][data-theme="sapphire62"]{--g-h:222;--g-k:196;--g-j:251;--g-s:64%}
-.palette-swatch[data-palette="sapphire62"]{background:linear-gradient(125deg,hsl(222 64% 28%),hsl(196 64% 54%),hsl(251 64% 84%))}
-html[data-style="glass"][data-theme="berry62"]{--g-h:286;--g-k:332;--g-j:244;--g-s:49%}
-.palette-swatch[data-palette="berry62"]{background:linear-gradient(125deg,hsl(286 49% 28%),hsl(332 49% 54%),hsl(244 49% 84%))}
-html[data-style="glass"][data-theme="copper62"]{--g-h:19;--g-k:43;--g-j:349;--g-s:55%}
-.palette-swatch[data-palette="copper62"]{background:linear-gradient(125deg,hsl(19 55% 28%),hsl(43 55% 54%),hsl(349 55% 84%))}
-html[data-style="glass"][data-theme="graphite62"]{--g-h:215;--g-k:190;--g-j:240;--g-s:12%}
-.palette-swatch[data-palette="graphite62"]{background:linear-gradient(125deg,hsl(215 12% 28%),hsl(190 12% 54%),hsl(240 12% 84%))}
 html[data-style="glass"][data-theme="crystal63"]{--g-h:211;--g-k:183;--g-j:244;--g-s:76%}
 .palette-swatch[data-palette="crystal63"]{background:linear-gradient(125deg,hsl(211 76% 28%),hsl(183 76% 54%),hsl(244 76% 84%))}
 html[data-style="glass"][data-theme="aurora63"]{--g-h:162;--g-k:195;--g-j:112;--g-s:65%}
@@ -148,3 +124,66 @@ html[data-style="glass"] .entry-sheet .entry-submit>button{background:var(--g-ac
  html[data-style="glass"][data-layout] :is(.panel,.metric,.home-rows,.expense-day,.financial-rows,.finance-card,.search-card,.search-results,.wealth-history,.home-link,.notice,.entry-notice){background:var(--g-opaque);box-shadow:none}
  html[data-style="glass"] #view>.line{background:var(--g-opaque);box-shadow:none}
 }
+
+/* Life Design 64 — quieter surfaces and direct access, applied to the active theme. */
+html[data-layout="classic"] #nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px}
+html[data-layout="classic"] #nav button{min-width:0;padding:6px 2px;font-size:11px;min-height:58px;white-space:normal}
+html[data-layout="classic"] #nav button span{overflow-wrap:anywhere}
+html[data-layout="classic"] .identity-hero{padding:18px 16px;border-radius:24px}
+html[data-layout="classic"][data-style="glass"] .identity-hero{background:var(--g-hero)}
+html[data-layout="classic"] .identity-hero .hero-main{flex:1}
+html[data-layout="classic"] .identity-hero .hero-total{font-size:clamp(27px,8vw,40px)}
+html[data-layout="classic"] .identity-hero .hero-label{font-size:14px}
+.life-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.life-stat,.life-block{min-inline-size:0;background:var(--identity-surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;box-shadow:none}
+.life-stat{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px;text-align:start;min-height:98px;overflow-wrap:anywhere}
+.life-stat small{color:var(--muted);font-size:12px;line-height:1.4}
+.life-stat-value{font-size:clamp(15px,4.4vw,21px);font-weight:700;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.life-stat-value .amount-digits{font-size:inherit}
+.life-block{padding:12px;margin:12px 0}
+.life-block h2{font-size:16px;margin:0 0 8px}
+.life-block-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.life-link{background:transparent;color:var(--accent);min-height:44px;padding:6px 8px;box-shadow:none;border:0;font-size:12px}
+.life-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.life-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:82px;padding:8px 4px;background:var(--identity-soft);color:var(--ink);border:1px solid var(--border);border-radius:14px;text-align:center;overflow-wrap:anywhere;white-space:normal;font-size:12px}
+.life-tile .choice-icon{flex:none}
+html[data-style="glass"] :is(.life-stat,.life-block){background:var(--g-opaque);background:var(--g-surface);border-color:var(--g-edge);box-shadow:var(--g-highlight),var(--g-shadow)}
+html[data-style="glass"] .life-tile{background:color-mix(in srgb,var(--tile-color) 8%,var(--g-opaque));border-color:var(--g-edge)}
+@media(max-width:360px){.life-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.life-stat{padding:9px}.life-block{padding:9px}}
+@media(prefers-reduced-transparency:reduce){html[data-style="glass"] :is(.life-stat,.life-block){background:var(--g-opaque);box-shadow:none}}
+
+/* Life Design phase 02: financial group details and month calendar. */
+.life-group-value{font-size:14px;font-weight:700;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.life-tile[aria-expanded=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.life-detail,.life-calendar-detail{margin-top:10px;padding:10px 0;border-top:1px solid var(--border);min-width:0}
+.life-detail h3,.life-calendar-detail h3{font-size:15px;margin:0 0 6px}
+.life-detail .home-row,.life-calendar-detail .home-row{min-height:48px}
+.life-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.life-weekday{font-size:10px;text-align:center;color:var(--muted)}
+.life-calendar-day{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;background:var(--identity-soft);color:var(--ink);border:1px solid var(--border);border-radius:10px}
+.life-calendar-day[aria-pressed=true]{background:var(--action);color:white;border-color:transparent}
+.life-calendar-count{font-size:10px;color:inherit;line-height:1}
+.life-calendar-day:focus-visible,.life-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:360px){.life-calendar-grid{gap:3px}.life-calendar-day{padding:2px 0;border-radius:8px}}
+
+/* Life Design phase 03: cash navigation, movement details and search presets. */
+.cash-tabs,.search-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.cash-tab,.search-presets button{min-width:0;min-height:44px;padding:6px 3px;font-size:12px;white-space:normal;overflow-wrap:anywhere;background:var(--identity-soft);color:var(--ink);border:1px solid var(--border);border-radius:12px}
+.cash-tab[aria-pressed=true]{background:var(--action);color:#fff;border-color:transparent}
+.cash-movements{display:grid;gap:6px;min-width:0}
+.cash-movement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px 10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--identity-surface);min-width:0}
+.cash-movement-label{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.cash-movement-label small{color:var(--muted);font-size:12px}.cash-movement-amount{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:14px}.cash-edit{grid-column:1/-1;justify-self:start;min-height:44px;background:var(--identity-soft);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:6px 14px}
+html[data-style="glass"] :is(.cash-tab,.search-presets button,.cash-edit){background:var(--g-control-fill);color:var(--ink);border-color:var(--g-edge)}
+html[data-style="glass"] .cash-tab[aria-pressed=true]{background:var(--g-action);color:#fff;border-color:transparent}
+html[data-style="glass"] .cash-movement{background:var(--g-opaque);background:var(--g-surface);border-color:var(--g-edge)}
+@media(max-width:360px){.cash-movement{padding:8px;gap:4px 6px}.cash-movement-amount{font-size:12px}}
+@media(prefers-reduced-transparency:reduce){html[data-style="glass"] .cash-movement{background:var(--g-opaque)}}
+
+/* Smart Finance: local review, no automatic financial action. */
+.sms-review-panel{grid-column:1/-1;display:grid;gap:9px;min-width:0}.sms-review-panel label{display:grid;gap:5px;min-width:0}.sms-review-panel textarea{display:block;width:100%;min-width:0;min-height:112px;resize:vertical;padding:10px;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--border);background:var(--identity-surface);color:var(--ink)}.sms-preview-button{min-height:44px}.sms-preview-result{overflow-wrap:anywhere;min-width:0}.sms-review-details{display:grid;gap:5px;padding:12px;border-radius:14px;border:1px solid var(--border);background:var(--identity-surface);min-width:0}.sms-review-details .amount-label{font-size:20px}.sms-review-details small{color:var(--muted)}html[data-style="glass"] :is(.sms-review-panel textarea,.sms-review-details){background:var(--g-control-fill);border-color:var(--g-edge)}
+
+/* RC3.38 closure: explicit disabled review, comfortable wrapping and consistent tap targets. */
+.sms-review-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cash-account-expense,.cash-edit{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.cash-movement-label b{line-height:1.45}.cash-tabs button[aria-pressed=true]{font-weight:700}
+@media(max-width:360px){.sms-review-panel{gap:7px}.sms-review-details{padding:9px}}

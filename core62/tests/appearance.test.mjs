@@ -14,8 +14,10 @@ assert.deepEqual(normalizeAppearance({style:"invalid",motion:"invalid"},ids),{la
 for(const style of ["paper","mono"]){assert.equal(a.save({style,motion:"spring"}),true);assert.equal(a.read().style,style);assert.equal(a.read().motion,"spring");}
 
 import {THEMES,themeTokens} from "../src/ui-model.mjs";
-assert.equal(THEMES.length,20);assert.equal(new Set(THEMES.map(t=>t[0])).size,20);for(const t of THEMES)for(const mode of ["light","dark"]){const vars=themeTokens(t[0],mode);for(const k of ["--page","--panel","--accent","--action","--ink","--muted","--border"])assert.ok(vars[k]);assert.equal(normalizeAppearance({theme:t[0]},THEMES.map(x=>x[0])).theme,t[0]);}
+assert.equal(THEMES.length,8);assert.equal(new Set(THEMES.map(t=>t[0])).size,8);for(const t of THEMES)for(const mode of ["light","dark"]){const vars=themeTokens(t[0],mode);for(const k of ["--page","--panel","--accent","--action","--ink","--muted","--border"])assert.ok(vars[k]);assert.equal(normalizeAppearance({theme:t[0]},THEMES.map(x=>x[0])).theme,t[0]);}
 
 for(const font of ["tajawal","cairo","plex","system"]){assert.equal(a.save({font}),true);assert.equal(a.read().font,font);}assert.equal(normalizeAppearance({font:"unknown"},ids).font,"tajawal");
 
-assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).theme,"crystal63");assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).style,"glass");assert.equal(normalizeAppearance({theme:"reef6181",style:"original"},THEMES.map(t=>t[0])).style,"original");
+assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).theme,"emerald63");assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).style,"glass");assert.equal(normalizeAppearance({theme:"reef6181",style:"original"},THEMES.map(t=>t[0])).style,"original");
+
+for(const theme of ["reef6181","violet6181","citrus6181","canopy6181","dawn6181","polar6181","sand62","jade62","sapphire62","berry62","copper62","graphite62"]){assert.equal(normalizeAppearance({theme,mode:"dark"},THEMES.map(t=>t[0])).theme,"emerald63");}
