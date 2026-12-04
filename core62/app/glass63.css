@@ -187,3 +187,35 @@ html[data-style="glass"] .cash-movement{background:var(--g-opaque);background:va
 .cash-account-expense,.cash-edit{min-height:44px;white-space:normal;overflow-wrap:anywhere}
 .cash-movement-label b{line-height:1.45}.cash-tabs button[aria-pressed=true]{font-weight:700}
 @media(max-width:360px){.sms-review-panel{gap:7px}.sms-review-details{padding:9px}}
+
+/* RC3.39 — crystal obligations: isolated home component, no ledger changes. */
+.crystal-due{padding:15px;border-radius:24px;min-inline-size:0}
+.crystal-due-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:9px;align-items:center;margin-bottom:14px}
+.crystal-due-emblem,.crystal-due-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:#fff;background:linear-gradient(145deg,#2563eb,#087f91);border:1px solid #ffffff80;box-shadow:inset 0 1px 0 #ffffff88,0 5px 12px #175dc326;flex:none}
+.crystal-due-emblem .identity-icon,.crystal-due-icon .identity-icon{width:28px;height:28px}
+.crystal-due-heading{min-width:0}.crystal-due-heading h2{font-size:clamp(18px,5vw,23px);font-weight:800;line-height:1.25;margin:0 0 3px;overflow-wrap:anywhere}.crystal-due-heading small{font-size:13px;color:var(--muted)}
+.crystal-due-link{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px 9px;font-size:13px;font-weight:700;white-space:normal;border-radius:13px;background:var(--identity-soft);color:var(--accent);border:1px solid var(--border);box-shadow:none}
+.crystal-due-chevron{font-size:22px;line-height:1}
+.crystal-due-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.crystal-due-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,auto);align-items:center;gap:10px;padding:12px 10px;border:1px solid var(--border);border-radius:18px;background:var(--identity-surface);min-width:0;--due-tint:#e04e72}
+.crystal-due-row[data-direction="in"]{--due-tint:#0ba999}.crystal-due-row[data-status="assumed"]{--due-tint:#d18718}
+.crystal-due-row .crystal-due-icon{background:linear-gradient(145deg,#f4759b,#b53163)}
+.crystal-due-row[data-direction="in"] .crystal-due-icon{background:linear-gradient(145deg,#19c9ae,#067985)}
+.crystal-due-row[data-status="assumed"] .crystal-due-icon{background:linear-gradient(145deg,#f9ad38,#b66b11)}
+.crystal-due-words,.crystal-due-value{min-width:0;max-width:100%;display:grid;gap:5px}
+.crystal-due-name{font-size:18px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.crystal-due-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px;color:var(--muted)}
+.crystal-due-date{direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crystal-due-status{font-size:12px;font-weight:700;padding:2px 7px;border-radius:8px;background:var(--identity-soft);color:var(--ink)}
+.crystal-due-value{justify-items:end;text-align:end;gap:3px;max-width:136px}.crystal-due-amount{font-size:clamp(19px,5.2vw,24px);font-weight:800;color:var(--ink);line-height:1.3;flex-wrap:wrap;justify-content:flex-end}.crystal-due-amount .amount-digits{overflow-wrap:anywhere;min-width:0}.crystal-due-amount .amount-unit{font-size:.56em}
+.crystal-due-direction{font-size:13px;color:var(--negative);font-weight:700}.crystal-due-row[data-direction="in"] .crystal-due-direction{color:var(--positive)}
+.crystal-due-foot,.crystal-due-count{display:block;margin:10px 2px 0;font-size:13px;line-height:1.5;color:var(--muted)}.crystal-due-empty{padding:18px 12px;border-radius:16px;background:var(--identity-soft);font-size:16px;color:var(--muted);margin:0}
+html[data-style="glass"][data-mode="light"] .crystal-due{background:radial-gradient(ellipse at 100% 0%,#d9e6ff 0,transparent 52%),radial-gradient(ellipse at 0% 100%,#c8f5f3 0,transparent 48%),linear-gradient(145deg,#ffffffef,#f0f5ffed);border-color:#c4d7ef;box-shadow:inset 0 1px 0 #fff,0 12px 24px -18px #245b9b80}
+html[data-style="glass"][data-mode="light"] .crystal-due-row{background:linear-gradient(135deg,#ffffffed,color-mix(in srgb,var(--due-tint) 9%,#fff));border-color:color-mix(in srgb,var(--due-tint) 24%,#dbe7f6);box-shadow:inset 0 1px 0 #fff,0 5px 14px -10px #284d8066}
+html[data-style="glass"][data-mode="light"] .crystal-due-link{background:linear-gradient(135deg,#ffffff,#e3edff);border-color:#b8ccef;color:#214b94}
+html[data-style="glass"][data-mode="light"] .crystal-due-status{background:color-mix(in srgb,var(--due-tint) 12%,#fff);color:#253a54}
+html[data-style="glass"][data-mode="dark"] .crystal-due{background:radial-gradient(ellipse at 100% 0%,#233f69,transparent 60%),linear-gradient(145deg,#16273e,#163844);border-color:#46638a}
+html[data-style="glass"][data-mode="dark"] .crystal-due-row{background:linear-gradient(135deg,#1d3048,color-mix(in srgb,var(--due-tint) 13%,#17283f));border-color:color-mix(in srgb,var(--due-tint) 36%,#3b5269)}
+html[data-style="glass"][data-mode="dark"] .crystal-due-link{background:#294463;color:#ddecff;border-color:#5679a0}
+@media(max-width:360px){.crystal-due{padding:11px}.crystal-due-head{grid-template-columns:42px minmax(0,1fr) auto;gap:6px}.crystal-due-emblem,.crystal-due-icon{width:42px;height:42px;border-radius:14px}.crystal-due-emblem .identity-icon,.crystal-due-icon .identity-icon{width:25px;height:25px}.crystal-due-link{padding:5px 6px;font-size:12px}.crystal-due-row{grid-template-columns:42px minmax(0,1fr);gap:6px 9px;padding:10px}.crystal-due-value{grid-column:2;justify-self:stretch;max-width:none;display:flex;align-items:baseline;justify-content:space-between}.crystal-due-name{font-size:17px}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){html[data-style="glass"][data-mode] :is(.crystal-due,.crystal-due-row,.crystal-due-link){background:var(--g-opaque);border-color:var(--border);box-shadow:none}.crystal-due-emblem,.crystal-due-icon{box-shadow:none}}

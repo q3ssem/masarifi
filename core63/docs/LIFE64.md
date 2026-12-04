@@ -14,3 +14,7 @@ Promotes the previously tested conservative bank SMS parser into core62, with co
 
 ## RC3.38 — final trial candidate
 Stamps the local-only package as 62.7.0-rc3.38-local-dev. Submission of an SMS-derived record is disabled until the local review succeeds; direct account and edit actions restore keyboard focus; empty cash views and mobile spacing clarified. Regression assertions cover preview gating. The owner requested a trial, not authorization of real-data migration: releaseAuthorized remains false, cloud sync disabled, legacy remains untouched. RC3.36 and RC3.37 unit/package jobs passed; final browser verification required before replacing the published package.
+
+
+## RC3.39 — Crystal home obligations
+Replaces only the home upcoming-due preview with a brighter glass crystal section, larger title/name/amount/icons, distinct incoming/outgoing/estimated tints, direction and status labels, and responsive two-column fallback at 360px. Retains the existing projection, selected-month scope, three-item limit, masking, and schedule navigation. No money calculations, persistence or data model changes. Browser assertions verify populated amount, direction, mask, typography, icon size, and navigation. Main publication is not part of this design-only commit.
