@@ -10,3 +10,7 @@ Cash view has presentation-only All / Accounts / Activity tabs; no balance or ac
 
 ## RC3.37 candidate — Smart Finance phase 02
 Promotes the previously tested conservative bank SMS parser into core62, with core63 re-exporting the same source to keep one implementation. Local preview, explicit confirmation, rejection of OTP and unsupported/ambiguous operations, cleared raw text, SHA-256 sender/reference identity when available, and existing duplicate guard. Account/category remain user-selected. No bank connection, background import, raw SMS persistence or new storage schema. Browser fixture verifies blocked OTP, no write on preview, and reviewed write. Existing RC3.36 candidate checks still pending at development time; no main or backup changes. Version remains RC3.35 until approved release.
+
+
+## RC3.38 — final trial candidate
+Stamps the local-only package as 62.7.0-rc3.38-local-dev. Submission of an SMS-derived record is disabled until the local review succeeds; direct account and edit actions restore keyboard focus; empty cash views and mobile spacing clarified. Regression assertions cover preview gating. The owner requested a trial, not authorization of real-data migration: releaseAuthorized remains false, cloud sync disabled, legacy remains untouched. RC3.36 and RC3.37 unit/package jobs passed; final browser verification required before replacing the published package.
