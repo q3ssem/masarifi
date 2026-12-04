@@ -1,5 +1,5 @@
 // Transition-only scope; never clear old caches or financial data.
-const root=new URL("./",self.registration.scope),index=new URL("index.html",root).href,css=new URL("launch.css",root).href,script=new URL("launch.mjs",root).href,icon=new URL("icon-192.png",root).href,cacheName="masarifi-launch-"+encodeURIComponent(root.href)+"-rc38";
+const root=new URL("./",self.registration.scope),index=new URL("index.html",root).href,css=new URL("launch.css",root).href,script=new URL("launch.mjs",root).href,icon=new URL("icon-192.png",root).href,cacheName="masarifi-launch-"+encodeURIComponent(root.href)+"-rc40";
 const files=[index,css,script,icon];self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(cacheName);await c.addAll(files);})()));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||r.headers.has("Authorization"))return;if(r.url!==root.href&&!files.includes(r.url))return;e.respondWith((async()=>{const c=await caches.open(cacheName);const key=r.url===root.href?index:r.url;try{const fresh=await fetch(r);if(fresh.ok&&!fresh.redirected){await c.put(key,fresh.clone()).catch(()=>{});return fresh;}return (await c.match(key))||fresh;}catch{return (await c.match(key))||Response.error();}})());});
