@@ -1,7 +1,7 @@
 name: Main transition integrity
 on:
   push:
-    branches: [main, 'release/masarifi-62.7-rc3.38-life-trial']
+    branches: [main, 'release/masarifi-62.7-rc3.40-crystal-trial']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/candidate"
           cp -r app src build-manifest.json README.txt "$RUNNER_TEMP/candidate/"
           node core62/scripts/verify-local-release.mjs "$RUNNER_TEMP/candidate"
-          echo "f45a4e0d9955d8d5f56ac9db5586876175fe2a59b995ab03497343118352405a  build-manifest.json" | sha256sum -c -
+          echo "17a68dd5688e77164ed857e1e1c285770670ec1f0f474d9cad3ee59fd9927a2a  build-manifest.json" | sha256sum -c -
           grep -F './app/index.html' index.html
           grep -F './legacy-61.8.1/index.html' index.html
           node --check sw.js

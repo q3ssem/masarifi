@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.38-local-dev",
+  "version": "62.7.0-rc3.40-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -53,8 +53,8 @@
     },
     {
       "path": "app/app.mjs",
-      "bytes": 89441,
-      "sha256": "21fab30e06886b067959302785941cf736fd3dfa4c3993b5974ab402b0ea304c"
+      "bytes": 91855,
+      "sha256": "9c35cd10da589494249690c67f2c076a667eed29fc6dac5f8ead3a1a9cd062e7"
     },
     {
       "path": "app/app.webmanifest",
@@ -78,8 +78,8 @@
     },
     {
       "path": "app/glass63.css",
-      "bytes": 20675,
-      "sha256": "9676b2d1969aefc485e916d8f4cd189b60fbbb3d955a099ae7bb1334a9b40750"
+      "bytes": 33832,
+      "sha256": "55c679fa80ca57bf7ec5a475d2734342ce7ae536a4faf64f41e74cb9f728a9ff"
     },
     {
       "path": "app/icon-180.png",
@@ -98,13 +98,13 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 13015,
-      "sha256": "f54434ac76741e95a3bdfc00edf32701bbba0d8dbb0cf05b952e51a577c64d29"
+      "bytes": 13023,
+      "sha256": "c431450bc2ccf962179771f80775dbc38c554696231a3c58f29212306b1f51bc"
     },
     {
       "path": "app/offline-worker.mjs",
       "bytes": 6700,
-      "sha256": "5c121298b57848311c8a881652076ee4f348539c1787d5a758d3a1c3988f759e"
+      "sha256": "9024f2234280bf199445f3953955e6ca7ffdec2c5c2c712a29ea130ca30f1a8d"
     },
     {
       "path": "app/offline.mjs",
