@@ -18,3 +18,7 @@ Stamps the local-only package as 62.7.0-rc3.38-local-dev. Submission of an SMS-d
 
 ## RC3.39 — Crystal home obligations
 Replaces only the home upcoming-due preview with a brighter glass crystal section, larger title/name/amount/icons, distinct incoming/outgoing/estimated tints, direction and status labels, and responsive two-column fallback at 360px. Retains the existing projection, selected-month scope, three-item limit, masking, and schedule navigation. No money calculations, persistence or data model changes. Browser assertions verify populated amount, direction, mask, typography, icon size, and navigation. Main publication is not part of this design-only commit.
+
+
+## RC3.40 — Crystal application-wide visual polish
+Extends the bright crystal styling to all five classic navigation destinations, renames the schedule tab display to الالتزامات, adds colored active-state icons, larger typography and larger touch targets, updates overview, schedule, More, settings and theme palette previews. Changes remain scoped to the glass style; no reordering or removal of navigation routes. Theme/style/mode changes use a short opacity transition and selected swatch animation with cancellation and reduced-motion/off support; no delayed data mutation or external dependencies. Browser checks cover navigation labels/icons and More icon size in addition to RC3.39 tests and theme matrix. Main not modified by this development commit.
