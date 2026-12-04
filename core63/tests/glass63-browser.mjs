@@ -17,7 +17,7 @@ try{
  await new Promise(r=>server.listen(0,"127.0.0.1",r));browser=await (engine==="webkit"?webkit:chromium).launch();
  const context=await browser.newContext({...devices["iPhone 13"],defaultBrowserType:undefined,reducedMotion:"reduce"}),page=await context.newPage();
  page.on("pageerror",e=>errors.push(String(e)));await page.goto("http://127.0.0.1:"+server.address().port+"/app/index.html");await page.evaluate(()=>document.fonts.ready);
- assert.equal(await page.locator("html").getAttribute("data-style"),"glass");assert.equal(await page.locator("html").getAttribute("data-theme"),"crystal63");
+ assert.equal(await page.locator("html").getAttribute("data-style"),"glass");assert.equal(await page.locator("html").getAttribute("data-theme"),"emerald63");
  const select=async(id,value)=>{if(await page.locator("#settingsPanel").isHidden())await page.locator("#openSettings").click();if(await page.locator("#settingsAppearancePage").isHidden()){if(await page.locator("#settingsBack").isVisible())await page.locator("#settingsBack").click();await page.locator("#settingsAppearance").click();}await page.locator("#"+id+"Choices [data-choice="+JSON.stringify(value)+"]").click();};
  const nav=async(id)=>{const primary=page.locator('#nav [data-section="'+id+'"]');if(await primary.count())await primary.click();else{await page.locator("#moreToggle").click();await page.locator('#moreNav [data-section="'+id+'"]').click();}};
  const chooseField=async(id,value)=>{const el=page.locator("#"+id);if(await el.evaluate(e=>e.tagName)==="SELECT"){if(await el.isVisible())await el.selectOption(value);else await page.locator("#"+id+"Choices [data-choice="+JSON.stringify(value)+"]").click();}else await el.fill(value);};
@@ -27,6 +27,7 @@ try{
  await nav("plan");await submit("goal",{name:"هدف تجريبي",amt:"1000"});await submit("budget",{category:"food",amt:"500"});
  await nav("wealth");await submit("holding",{name:"صندوق تجريبي",category:"صندوق"});await submit("asset",{name:"أصل تجريبي",amt:"1200"});
  await nav("overview");const incomeGroup=page.locator("#view details.home-group").filter({has:page.locator("summary").filter({hasText:"تفاصيل الدخل"})});await incomeGroup.locator("summary").click();assert.equal(await incomeGroup.evaluate(e=>e.open),true);await incomeGroup.getByText("راتب تجريبي للزجاج",{exact:true}).waitFor();await page.locator("#view").getByText("مصروف تجريبي للزجاج",{exact:true}).waitFor();
+ assert.equal(await page.locator("#nav button").count(),5);assert.equal(await page.locator(".life-tile").count(),6);assert.equal(await page.locator(".life-stat").count(),2);
  const themes=["crystal63","aurora63","sunset63","royal63","emerald63","mono63","neon63","sandglass63"],sections=["overview","cash","schedule","plan","wealth","search","reports"];
  for(const theme of themes)for(const mode of ["light","dark"]){
   await page.setViewportSize({width:390,height:844});await select("theme",theme);await select("mode",mode);

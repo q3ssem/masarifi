@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";import {dailyBudgetPreview,upcomingObligations} from "../src/life-model.mjs";
+const b=n=>({status:"ANALYSIS_ONLY",overall:{remainingIncludingEstimatesMinor:n}});
+assert.deepEqual(dailyBudgetPreview(b(10001),"2026-12","2026-12-22"),{status:"READY",days:10,dailyMinor:1000});
+assert.equal(dailyBudgetPreview(b(-100),"2026-12","2026-12-31").dailyMinor,0);
+assert.equal(dailyBudgetPreview(b(100),"2024-02","2024-02-29").days,1);
+assert.equal(dailyBudgetPreview(b(100),"2026-11","2026-12-01").status,"UNAVAILABLE");
+assert.equal(dailyBudgetPreview({}, "2026-12","2026-12-01").dailyMinor,null);
+assert.equal(dailyBudgetPreview(b(1.2),"2026-12","2026-12-01").status,"UNAVAILABLE");
+const rows=[{id:"b",due:"2026-12-10",remainingMinor:100},{id:"a",due:"2026-12-09",remainingMinor:200},{id:"c",due:"2026-12-08",remainingMinor:0},{id:"d",due:"2026-12-01",remainingMinor:500}];
+assert.deepEqual(upcomingObligations(rows,"2026-12-04").map(x=>x.id),["a","b"]);assert.equal(rows[0].id,"b");console.log("Life Design read-only budget and upcoming obligation tests passed");
