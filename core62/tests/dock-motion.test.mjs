@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {dockScroll} from "../app/dock-motion.mjs";
+const start={collapsed:false,manual:false,lastY:0,travel:0};
+const gesture={enabled:true,engaged:true};
+let s=dockScroll(start,40,gesture);assert.equal(s.collapsed,false);
+s=dockScroll(s,100,gesture);assert.equal(s.collapsed,true);
+s=dockScroll(s,82,gesture);assert.equal(s.collapsed,true);
+s=dockScroll(s,60,gesture);assert.equal(s.collapsed,false);
+assert.equal(dockScroll(start,500,{enabled:true,engaged:false}).collapsed,false);
+assert.equal(dockScroll(start,500,{enabled:false,engaged:true}).collapsed,false);
+assert.equal(dockScroll({...start,collapsed:true,manual:true,lastY:500},0,gesture).collapsed,true);
+assert.equal(dockScroll({...start,collapsed:true,lastY:100},0,gesture).collapsed,false);
+assert.equal(dockScroll(start,-50,gesture).lastY,0);
+console.log("Dock scroll hysteresis, manual collapse, programmatic scroll and bounds passed");

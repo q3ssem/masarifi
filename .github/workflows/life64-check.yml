@@ -1,7 +1,7 @@
 name: Life Design 64 verification
 on:
   push:
-    branches: ['work/masarifi-64-life-design', 'work/masarifi-64-crystal-obligations', 'work/masarifi-64-neo-crystal']
+    branches: ['work/masarifi-64-life-design', 'work/masarifi-64-crystal-obligations', 'work/masarifi-64-neo-crystal', 'work/masarifi-64-outline-dock']
   workflow_dispatch:
 permissions:
   contents: read
