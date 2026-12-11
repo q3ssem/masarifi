@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.41-local-dev",
+  "version": "62.7.0-rc3.42-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -53,8 +53,8 @@
     },
     {
       "path": "app/app.mjs",
-      "bytes": 93006,
-      "sha256": "5a63d5b249d29f1bfe5db52760647b2e05d27c11e71762eecee5ce5ab94001bb"
+      "bytes": 95879,
+      "sha256": "95f6b25b1f64025a241e2e6b58863da7d0435df7786ca747f6e14f01357d6ea5"
     },
     {
       "path": "app/app.webmanifest",
@@ -63,8 +63,8 @@
     },
     {
       "path": "app/appearance.mjs",
-      "bytes": 1208,
-      "sha256": "c34d738bbb7e6eeb7fa39125d6591c4b4d4a767ed8d4d545577605ad693c7742"
+      "bytes": 1236,
+      "sha256": "52f8fe9eadda1760d4d02306e283856eef6565317a3720775beb5ddb448ef90a"
     },
     {
       "path": "app/catalog.mjs",
@@ -75,6 +75,11 @@
       "path": "app/data-center.mjs",
       "bytes": 14514,
       "sha256": "cd5355d7ea4513c089ddbb1319b7bfd0a26bf8e6dab3994ca06f57f137cfdd02"
+    },
+    {
+      "path": "app/dock-motion.mjs",
+      "bytes": 702,
+      "sha256": "4fb9b00dc9e7a554e4d15a395a42d9b8b845712d0133693d16081a3d156b5855"
     },
     {
       "path": "app/glass63.css",
@@ -98,18 +103,18 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 13075,
-      "sha256": "ae982f41e4a447f035e09db30c386389fbc5df17b7d40176e33fdb53fa5e7fe3"
+      "bytes": 13804,
+      "sha256": "071de5db6f2e7f5493d698a9933dab387a351ad43c2ba75a9194a25f3a261b4a"
     },
     {
       "path": "app/neo-crystal.css",
-      "bytes": 13407,
-      "sha256": "ffd148fcccbe3955d3ba5635bd5ec0d256130a532e42e3f8308154631e22ef0f"
+      "bytes": 19861,
+      "sha256": "16dd49d01ab00ba74468eb60c901d5c4c46efde2fe4203d8cf3ada307e0b8e0a"
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 6808,
-      "sha256": "847f1c2790ce2222c7aad88b264db331048760b31789090485adb5bea1f1bb9a"
+      "bytes": 6916,
+      "sha256": "d833bd97510f797f6741d0b402afc2712565fc524be972546f4e196ee5847398"
     },
     {
       "path": "app/offline.mjs",
