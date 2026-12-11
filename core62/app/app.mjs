@@ -38,7 +38,8 @@ let dockState={collapsed:false,manual:false,lastY:Math.max(0,window.scrollY),tra
 dockAuto.checked=initialAppearance.dockAuto;
 const dockEnabled=()=>document.documentElement.dataset.style==="glass"&&document.documentElement.dataset.layout==="classic";
 const dockEditing=()=>document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,[contenteditable=true]')===true;
-function paintDock(){const enabled=dockEnabled(),collapsed=enabled&&dockState.collapsed;dockShell.dataset.collapsed=String(collapsed);dockToggle.hidden=!enabled;dockNav.hidden=collapsed;dockToggle.setAttribute("aria-expanded",String(!collapsed));dockToggle.setAttribute("aria-label",collapsed?"إظهار شريط التنقل":"إخفاء شريط التنقل");$("dockToggleLabel").textContent=collapsed?"إظهار الشريط":"إخفاء";$("dockOption").hidden=!enabled;dockShell.dataset.typing=String(enabled&&dockEditing());}
+const dockKeyboard=()=>{const vv=window.visualViewport;return dockEditing()&&!!vv&&Math.max(window.innerHeight,document.documentElement.clientHeight)-vv.height>110;};
+function paintDock(){const enabled=dockEnabled(),collapsed=enabled&&dockState.collapsed;dockShell.dataset.collapsed=String(collapsed);dockToggle.hidden=!enabled;dockNav.hidden=collapsed;dockToggle.setAttribute("aria-expanded",String(!collapsed));dockToggle.setAttribute("aria-label",collapsed?"إظهار شريط التنقل":"إخفاء شريط التنقل");$("dockToggleLabel").textContent=collapsed?"إظهار الشريط":"إخفاء";$("dockOption").hidden=!enabled;dockShell.dataset.typing=String(enabled&&dockKeyboard());}
 function resetDock(){gestureUntil=0;dockState={collapsed:false,manual:false,lastY:Math.max(0,window.scrollY),travel:0};paintDock();}
 dockToggle.addEventListener("click",()=>{dockState={...dockState,collapsed:!dockState.collapsed,manual:!dockState.collapsed,lastY:Math.max(0,window.scrollY),travel:0};gestureUntil=0;paintDock();});
 dockAuto.addEventListener("change",()=>{resetDock();saveAppearance();});
@@ -46,8 +47,9 @@ const noteGesture=()=>{gestureUntil=performance.now()+1100;};
 window.addEventListener("wheel",noteGesture,{passive:true});window.addEventListener("touchmove",noteGesture,{passive:true});
 window.addEventListener("keydown",e=>{if(["PageUp","PageDown","ArrowUp","ArrowDown","Home","End"].includes(e.key)&&!dockEditing()&&!document.querySelector("dialog[open]"))noteGesture();});
 window.addEventListener("scroll",()=>{const previous=dockState.collapsed;dockState=dockScroll(dockState,window.scrollY,{enabled:dockEnabled()&&dockAuto.checked&&!dockEditing()&&!document.querySelector("dialog[open]")&&!dockNav.querySelector(":focus-visible"),engaged:performance.now()<=gestureUntil});if(previous!==dockState.collapsed)paintDock();},{passive:true});
-document.addEventListener("focusin",()=>{dockShell.dataset.typing=String(dockEnabled()&&dockEditing());});
-document.addEventListener("focusout",()=>queueMicrotask(()=>{dockShell.dataset.typing=String(dockEnabled()&&dockEditing());}));
+document.addEventListener("focusin",()=>{dockShell.dataset.typing=String(dockEnabled()&&dockKeyboard());});
+document.addEventListener("focusout",()=>queueMicrotask(()=>{dockShell.dataset.typing=String(dockEnabled()&&dockKeyboard());}));
+window.visualViewport?.addEventListener("resize",()=>{dockShell.dataset.typing=String(dockEnabled()&&dockKeyboard());},{passive:true});
 function saveAppearance(){const ok=appearance.save({layout:$("layout").value,theme:$("theme").value,mode:$("mode").value,style:$("style").value,motion:$("motion").value,font:$("font").value,dockAuto:dockAuto.checked});$("appearanceStatus").textContent=ok?"تم حفظ المظهر على الجهاز.":"تم تغيير المظهر لهذه الجلسة؛ التخزين غير متاح.";}
 
 const primary=[["overview","الرئيسية"],["cash","الصرف"],["schedule","الالتزامات"],["plan","أهدافي"]];
