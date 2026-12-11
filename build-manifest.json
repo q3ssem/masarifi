@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.40-local-dev",
+  "version": "62.7.0-rc3.41-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -53,8 +53,8 @@
     },
     {
       "path": "app/app.mjs",
-      "bytes": 91855,
-      "sha256": "9c35cd10da589494249690c67f2c076a667eed29fc6dac5f8ead3a1a9cd062e7"
+      "bytes": 93006,
+      "sha256": "5a63d5b249d29f1bfe5db52760647b2e05d27c11e71762eecee5ce5ab94001bb"
     },
     {
       "path": "app/app.webmanifest",
@@ -63,8 +63,8 @@
     },
     {
       "path": "app/appearance.mjs",
-      "bytes": 1170,
-      "sha256": "affda448b67575529e4f3d65f0b9b215fa78dfbef4b14564f71c4875e8860904"
+      "bytes": 1208,
+      "sha256": "c34d738bbb7e6eeb7fa39125d6591c4b4d4a767ed8d4d545577605ad693c7742"
     },
     {
       "path": "app/catalog.mjs",
@@ -98,13 +98,18 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 13023,
-      "sha256": "c431450bc2ccf962179771f80775dbc38c554696231a3c58f29212306b1f51bc"
+      "bytes": 13075,
+      "sha256": "ae982f41e4a447f035e09db30c386389fbc5df17b7d40176e33fdb53fa5e7fe3"
+    },
+    {
+      "path": "app/neo-crystal.css",
+      "bytes": 13407,
+      "sha256": "ffd148fcccbe3955d3ba5635bd5ec0d256130a532e42e3f8308154631e22ef0f"
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 6700,
-      "sha256": "9024f2234280bf199445f3953955e6ca7ffdec2c5c2c712a29ea130ca30f1a8d"
+      "bytes": 6808,
+      "sha256": "847f1c2790ce2222c7aad88b264db331048760b31789090485adb5bea1f1bb9a"
     },
     {
       "path": "app/offline.mjs",

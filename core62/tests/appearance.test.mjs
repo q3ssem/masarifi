@@ -21,3 +21,5 @@ for(const font of ["tajawal","cairo","plex","system"]){assert.equal(a.save({font
 assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).theme,"emerald63");assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).style,"glass");assert.equal(normalizeAppearance({theme:"reef6181",style:"original"},THEMES.map(t=>t[0])).style,"original");
 
 for(const theme of ["reef6181","violet6181","citrus6181","canopy6181","dawn6181","polar6181","sand62","jade62","sapphire62","berry62","copper62","graphite62"]){assert.equal(normalizeAppearance({theme,mode:"dark"},THEMES.map(t=>t[0])).theme,"emerald63");}
+
+assert.equal(normalizeAppearance(null,THEMES.map(t=>t[0])).font,"plex");assert.equal(normalizeAppearance({font:"tajawal"},THEMES.map(t=>t[0])).font,"tajawal");
