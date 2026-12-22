@@ -36,3 +36,6 @@ Phase 1: legacy 61.8.2 fixes installment share (this month's dues over usual mon
 Open: physical iPhone, WebKit, journal compaction beyond 20,000 operations, phases 4–7.
 
 Published to main with owner approval. The 61.x app is retired from the site: its folder now only redirects, stored data is untouched, and Backup offers a read-only export of it. RC3.42 stays reachable as commit ec31c1b.
+
+## RC3.45 — phase 5, moving 61.x data (dev branch)
+`planMigration` repairs or lists each unsupported item instead of refusing the file, asks about anything doubtful (unpaid past months, undated debts, instalments paid ahead, automatic salary months), and compares old and new totals before approval. Old data is read only. Journal replay now works in place with one final validation: 3,000 records with 60 later dues open in 0.4 s instead of 9.4 s on the test machine. Not moved: utilities, project budgets, subscription decisions, financial decisions, sinking-fund savings; they stay in the old file.

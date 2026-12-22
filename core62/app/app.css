@@ -648,3 +648,8 @@ html[data-motion="off"] .bottom-sheet[open]{animation:none!important}
  html[data-style] #fields input[type="date"]{-webkit-appearance:none;appearance:none;direction:ltr;text-align:center}
  html[data-style] #fields input[type="date"]::-webkit-date-and-time-value{min-width:0;max-width:100%;margin:0;text-align:center}
 }
+
+#migration{display:grid;gap:12px;margin-block:16px}#migration[hidden]{display:none}#migration h3{margin:8px 0 0}
+.migration-question{display:grid;gap:8px;padding:12px;border:1px solid var(--line,currentColor);border-radius:14px}
+.migration-table{width:100%;border-collapse:collapse;font-size:14px}.migration-table :is(th,td){padding:8px 4px;text-align:start;border-bottom:1px solid var(--line,currentColor);font-variant-numeric:tabular-nums;vertical-align:top}.migration-table tr[data-changed=true] td:last-child{color:var(--negative);font-weight:700}
+#migration ul{margin:8px 0;padding-inline-start:20px}

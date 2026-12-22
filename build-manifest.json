@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.44-local-dev",
+  "version": "62.7.0-rc3.45-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -48,8 +48,8 @@
     },
     {
       "path": "app/app.css",
-      "bytes": 76357,
-      "sha256": "ee274381d2a0e0c9bfefb5ace601388f07358841f3710fbbb2fc6f9ef3160cd0"
+      "bytes": 76964,
+      "sha256": "f1266bb8dfa4d0d4927d1c67ed8ce06909d4dd614646e881066a0f8a077a1bd9"
     },
     {
       "path": "app/app.mjs",
@@ -73,8 +73,8 @@
     },
     {
       "path": "app/data-center.mjs",
-      "bytes": 18346,
-      "sha256": "3df8836ae52faae9c1c722c5135f9b12d68bd3f313a6777e4cdafcecf5ad27ff"
+      "bytes": 19135,
+      "sha256": "e2028d29b072816f8fcab37945cccfc88da60c84d0efd70187316fcd2c26aea6"
     },
     {
       "path": "app/device-autosave.mjs",
@@ -108,8 +108,13 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 14143,
-      "sha256": "ff70adf945a98cd2503dc0b7efdf64b63cd20357f0d6543abab04dbf467b89d3"
+      "bytes": 14276,
+      "sha256": "f31b79aad9a8c92c1f37bafd791cddcd58ff2d36c30e91562119de0977b8dc62"
+    },
+    {
+      "path": "app/move-data.mjs",
+      "bytes": 5823,
+      "sha256": "eb8b928ea25ac32ac336f5cf35f40421cc8216f7c570166963b878871b113981"
     },
     {
       "path": "app/neo-crystal.css",
@@ -118,8 +123,8 @@
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 7350,
-      "sha256": "9a020188f424b4f0cca4987831694b913cdd228ab570811b7ab6dc53716200bb"
+      "bytes": 7567,
+      "sha256": "5a0d56a3f11ecf165a17234a3388a8b10e5b70ba35105edddf69f06c27c285f6"
     },
     {
       "path": "app/offline.mjs",
@@ -133,8 +138,8 @@
     },
     {
       "path": "src/association-import.mjs",
-      "bytes": 4519,
-      "sha256": "aa055bf4dfb75d4f932c459e6b87f8908c0fa63234b8d13651de758558a6ee69"
+      "bytes": 4550,
+      "sha256": "25df238a755fe4fb35da1f190315ab717d3dd1eb91c0a57dce670ad2982030b9"
     },
     {
       "path": "src/autosave.mjs",
@@ -163,8 +168,8 @@
     },
     {
       "path": "src/domain.mjs",
-      "bytes": 13646,
-      "sha256": "64dbb31b01e2af977e21e0ad774c63c57d5d019f0590161246c1a0c0be0da926"
+      "bytes": 14078,
+      "sha256": "2aa9e0f47d4c003cee336f6f59be5b9f6ddc70064c77c060b74ce740b0399712"
     },
     {
       "path": "src/expense-tools.mjs",
@@ -193,8 +198,8 @@
     },
     {
       "path": "src/journal.mjs",
-      "bytes": 4582,
-      "sha256": "82c40861e0501fe8e9d63f332fdcfd9e5fda413ff32a433545119a242d39da82"
+      "bytes": 4695,
+      "sha256": "06be49e6c2fcf0bde3098e576bf8f53c08b1943f9cfae85c40394814b38c0fc1"
     },
     {
       "path": "src/ledger.mjs",
@@ -203,13 +208,18 @@
     },
     {
       "path": "src/legacy-import.mjs",
-      "bytes": 18248,
-      "sha256": "d96a3ce53b6e60f7c3db1b476135b55f6bd63b5e9280336c5fbbaaf49b1d80a0"
+      "bytes": 18291,
+      "sha256": "d50a695934a748769bafeb2aa0a4647a826a3952647b791630178018f32d997c"
     },
     {
       "path": "src/life-model.mjs",
       "bytes": 5177,
       "sha256": "65b266d7a85529e0c270e06b76fee101d526f8ee95f395bb349314252c7236cf"
+    },
+    {
+      "path": "src/migration-plan.mjs",
+      "bytes": 25962,
+      "sha256": "ac68af983e78a902c2462307fbc3e8e76508530c80b621e1d8479fb72a437fe0"
     },
     {
       "path": "src/money.mjs",
@@ -283,8 +293,8 @@
     },
     {
       "path": "src/workspace.mjs",
-      "bytes": 29870,
-      "sha256": "9e34bc5fcbc28d4b0ed2a5a235cde9e2cef81da1b20a307322489f98e46b0888"
+      "bytes": 29902,
+      "sha256": "dee926d971a96e45825a04b72dc4139d8da7178768504274ca8c3f9da0fbbf52"
     }
   ]
 }

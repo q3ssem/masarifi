@@ -5,7 +5,7 @@ const key=x=>typeof x==="string"&&/^[A-Za-z0-9_-]{3,40}$/.test(x);
 const allowed=(x,a)=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).every(k=>a.includes(k));
 function monthAt(start,i){const y=Number(start.slice(0,4)),m=Number(start.slice(5,7))-1,k=y*12+m+i;return String(Math.floor(k/12)).padStart(4,"0")+"-"+String(k%12+1).padStart(2,"0");}
 export function validAssociationDescriptor(a){return !!a&&key(a.id)&&typeof a.name==="string"&&a.name.trim()&&a.name.length<=40&&Number.isSafeInteger(a.amountMinor)&&a.amountMinor>0&&Number.isInteger(a.members)&&a.members>=2&&a.members<=60&&Number.isInteger(a.turn)&&a.turn>=1&&a.turn<=a.members&&Array.isArray(a.names)&&a.names.length<=a.members&&a.names.every(n=>typeof n==="string"&&n.length<=30)&&isDate(a.start+"-01")&&Number.isInteger(a.day)&&a.day>=1&&a.day<=28&&(a.stop===null||isDate(a.stop+"-01")&&a.stop>=a.start)&&typeof a.hidden==="boolean";}
-export function planAssociation(j,{asOf}={}){
+export function planAssociation(j,{asOf,allowUnpaid=false}={}){
  try{need(isDate(asOf)&&allowed(j,["id","name","amount","n","turn","start","day","names","stop","hide","trackFrom","paidMonths","paidOn","gotOn","gotTs"]),"association-contract");
  need(typeof j.amount==="number"&&Number.isFinite(j.amount),"association-amount");
  const d={id:j.id,name:j.name,amountMinor:minorFromDecimal(String(j.amount)),members:j.n,turn:j.turn,names:j.names??[],start:j.start,day:j.day,stop:j.stop||null,hidden:j.hide===true};need(validAssociationDescriptor(d)&&(!j.trackFrom||isDate(j.trackFrom+"-01")&&j.trackFrom>=j.start)&&Array.isArray(j.paidMonths)&&Array.isArray(j.paidOn),"association-tracked-contract");
@@ -16,7 +16,7 @@ export function planAssociation(j,{asOf}={}){
  need(j.paidMonths.every(m=>m<=asOf.slice(0,7)&&occurrences.some(o=>o.due.slice(0,7)===m))&&new Set(j.paidMonths).size===j.paidMonths.length,"association-payment-month");
  for(const o of occurrences){const m=o.due.slice(0,7);if(m<=asOf.slice(0,7)&&!paid.has(m)&&(j.paidMonths.includes(m)||!j.trackFrom||m<j.trackFrom)){need(o.due<=asOf,"estimated-future-payment");paid.set(m,{m,d:o.due,estimateReason:j.paidMonths.includes(m)?"legacy-month-only":"legacy-untracked"});}}
  // Prior unpaid months have different legacy projection semantics; require review.
- need(occurrences.every(o=>o.due.slice(0,7)>=asOf.slice(0,7)||paid.has(o.due.slice(0,7))),"association-past-unpaid");
+ need(allowUnpaid||occurrences.every(o=>o.due.slice(0,7)>=asOf.slice(0,7)||paid.has(o.due.slice(0,7))),"association-past-unpaid");
  const commands=[{type:"association",fields:d},{type:"rule",fields:rule}];
  for(const o of occurrences){const p=paid.get(o.due.slice(0,7));if(p)commands.push({type:"materialize",fields:{scheduleId:d.id,due:o.due}},{type:"domain",fields:{type:"settle",id:"legacy:"+d.id+":"+p.m,obligationId:o.id,amountMinor:d.amountMinor,date:p.d,accountId:null,note:d.name,...(p.ts!==undefined?{sourceTimestamp:p.ts}:{}),...(p.estimateReason?{estimateReason:p.estimateReason}:{})}});}
  const turn=occurrences[d.turn-1];

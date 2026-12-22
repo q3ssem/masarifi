@@ -29,10 +29,15 @@ for(const o of s.obligations)must(FAMILIES.includes(o.family)&&["in","out"].incl
 for(const m of s.movements){must(amountOK(m.amountMinor)&&isDate(m.date)&&textOK(m.note)&&typeof m.voided==="boolean"&&(m.metadata===undefined||m.kind==="record"&&validRecordMetadata(m.metadata,m.direction)),"movement-state");const validRef=id=>{const a=find(s.accounts,id);return a&&m.date>=a.openingDate;};if(m.kind==="transfer"){must(m.from!==m.to&&validRef(m.from)&&validRef(m.to),"transfer-state");}else{must(["record","settlement"].includes(m.kind)&&["in","out"].includes(m.direction)&&(m.accountId===null||validRef(m.accountId))&&(m.category===null||textOK(m.category)),"movement-state");if(m.estimateReason!==undefined)must(m.kind==="settlement"&&m.accountId===null&&["legacy-base","legacy-auto","legacy-manual","legacy-untracked","legacy-month-only"].includes(m.estimateReason),"estimate-state");if(m.kind==="settlement"){const o=find(s.obligations,m.obligationId);must(o&&o.direction===m.direction&&m.category===(o.category??o.family),"settlement-state");}}}
 const ops=new Set();for(let i=0;i<s.audit.length;i++){const a=s.audit[i];must(a&&idOK(a.opId)&&!ops.has(a.opId)&&a.revision===i+1&&typeof a.command==="string","audit-state");ops.add(a.opId);}
 const paid=settlementTotals(s);for(const o of s.obligations)must(BigInt(o.amountMinor)>=(paid.get(o.id)??0n),"overpaid-state");accountBalances(s);must(analyzeLedger(domainLedger(s)).complete,"ledger-quality");}
+// Replaying a whole journal: work in place and check the finished state once. Any failure discards the entire replay.
+let replaying=false;
+export const isReplaying=()=>replaying;
+export function replayInPlace(run){if(replaying)return run();replaying=true;try{return run();}finally{replaying=false;}}
+export function assertDomain(s){validateState(s);}
 export function execute(s,c){
-try{validateState(s);const command=normalizeCommand(c);const old=s.audit.find(a=>a.opId===c.opId);if(old)return old.command===command?{status:"ALREADY_APPLIED",state:s,productionWriteAllowed:false}:deny("op-id-reused");
+try{if(!replaying)validateState(s);const command=normalizeCommand(c);const old=s.audit.find(a=>a.opId===c.opId);if(old)return old.command===command?{status:"ALREADY_APPLIED",state:s,productionWriteAllowed:false}:deny("op-id-reused");
 if(c.expectedRevision!==s.revision)return {status:"CONFLICT",revision:s.revision,productionWriteAllowed:false};must(s.revision<Number.MAX_SAFE_INTEGER,"revision-overflow");
-const n=copy(s);let before=null,after=null;
+const n=replaying?s:copy(s);let before=null,after=null;
 switch(c.type){
 case "account":must(idOK(c.id)&&!find(n.accounts,c.id)&&textOK(c.name)&&c.name.trim()&&Number.isSafeInteger(c.openingMinor)&&isDate(c.openingDate)&&(c.accountType===undefined||["bank","cash","digital"].includes(c.accountType)),"account-contract");after={id:c.id,name:c.name,openingMinor:c.openingMinor,openingDate:c.openingDate,archived:false,...(c.accountType!==undefined?{accountType:c.accountType}:{})};n.accounts.push(after);break;
 case "reconcile":{const a=find(n.accounts,c.id);must(a&&!a.archived&&isDate(c.date)&&c.date>=a.openingDate&&Number.isSafeInteger(c.balanceMinor),"reconcile-contract");must(!n.movements.some(m=>m.kind==="transfer"?(m.from===a.id||m.to===a.id):m.accountId===a.id),"reconcile-before-linking");before=copy(a);a.openingDate=c.date;a.openingMinor=c.balanceMinor;after=a;break;}
@@ -46,18 +51,18 @@ case "settle":{const o=find(n.obligations,c.obligationId);must(idOK(c.id)&&!find
 case "confirm-settlement":{const m=find(n.movements,c.id);must(m&&m.kind==="settlement"&&!m.voided&&m.estimateReason&&isDate(c.date),"estimate-unavailable");requireAccount(n,c.accountId,c.date);before=copy(m);delete m.estimateReason;m.date=c.date;m.accountId=c.accountId;after=m;break;}
 default:return deny("unknown-command");
 }
-n.revision++;n.audit.push({revision:n.revision,opId:c.opId,command,before:copy(before),after:copy(after)});validateState(n);return {status:"APPLIED_SHADOW",state:n,productionWriteAllowed:false};
+n.revision++;n.audit.push({revision:n.revision,opId:c.opId,command,before:copy(before),after:copy(after)});if(!replaying)validateState(n);return {status:"APPLIED_SHADOW",state:n,productionWriteAllowed:false};
 }catch(e){return deny(e instanceof RangeError?"balance-overflow":String(e.message||"invalid-command"));}
 }
 
 export function executeRecordBatch(s,commands){
- try{validateState(s);must(Array.isArray(commands)&&commands.length>0&&commands.length<=20000,"batch-contract");
- const n=copy(s),ids=new Set(n.movements.map(x=>x.id)),ops=new Set(n.audit.map(x=>x.opId)),accounts=new Map(n.accounts.map(a=>[a.id,a])),balances=new Map(accountBalances(n).map(a=>[a.id,BigInt(a.balanceMinor)])),totals=analyzeLedger(domainLedger(n)).cents;
+ try{if(!replaying)validateState(s);must(Array.isArray(commands)&&commands.length>0&&commands.length<=20000,"batch-contract");
+ const n=replaying?s:copy(s),ids=new Set(n.movements.map(x=>x.id)),ops=new Set(n.audit.map(x=>x.opId)),accounts=new Map(n.accounts.map(a=>[a.id,a])),balances=new Map(accountBalances(n).map(a=>[a.id,BigInt(a.balanceMinor)])),totals=analyzeLedger(domainLedger(n)).cents;
  let grossIn=BigInt(totals.confirmedIn),grossOut=BigInt(totals.confirmedOut);
  for(const c of commands){const command=normalizeCommand(c);must(c.type==="record"&&c.expectedRevision===n.revision&&!ops.has(c.opId)&&idOK(c.id)&&!ids.has(c.id),"batch-record-identity");must(n.revision<Number.MAX_SAFE_INTEGER&&recordFieldsOK(c),"record-contract");
  if(c.accountId!==null){const a=accounts.get(c.accountId);must(a&&!a.archived&&c.date>=a.openingDate,"account-unavailable");const balance=balances.get(a.id)+(c.direction==="in"?1n:-1n)*BigInt(c.amountMinor);safeMinor(balance);balances.set(a.id,balance);}
  if(c.direction==="in"){grossIn+=BigInt(c.amountMinor);safeMinor(grossIn);}else{grossOut+=BigInt(c.amountMinor);safeMinor(grossOut);}
  const after=makeRecord(c);n.movements.push(after);n.revision++;n.audit.push({revision:n.revision,opId:c.opId,command,before:null,after:copy(after)});ids.add(c.id);ops.add(c.opId);}
- validateState(n);return {status:"APPLIED_SHADOW",state:n,productionWriteAllowed:false};
+ if(!replaying)validateState(n);return {status:"APPLIED_SHADOW",state:n,productionWriteAllowed:false};
  }catch(e){return deny(e instanceof RangeError?"balance-overflow":String(e.message||"invalid-batch"));}
 }
