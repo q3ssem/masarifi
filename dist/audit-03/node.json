@@ -6,38 +6,38 @@
       "query": "",
       "rows": 20000,
       "repetitions": 20,
-      "medianMs": 5,
-      "p95Ms": 13,
-      "maxMs": 32
+      "medianMs": 4,
+      "p95Ms": 9,
+      "maxMs": 16
     },
     {
       "query": "قهوة 123",
       "rows": 20000,
       "repetitions": 20,
-      "medianMs": 58,
-      "p95Ms": 95,
-      "maxMs": 99
+      "medianMs": 54,
+      "p95Ms": 59,
+      "maxMs": 60
     },
     {
       "query": "not found",
       "rows": 20000,
       "repetitions": 20,
-      "medianMs": 56,
-      "p95Ms": 66,
-      "maxMs": 70
+      "medianMs": 53,
+      "p95Ms": 53,
+      "maxMs": 54
     }
   ],
   "backup": [
     {
       "bytes": 1048576,
-      "encryptMs": 161,
-      "decryptMs": 163,
+      "encryptMs": 151,
+      "decryptMs": 145,
       "tamperRejected": true
     },
     {
       "bytes": 8388608,
-      "encryptMs": 423,
-      "decryptMs": 434,
+      "encryptMs": 366,
+      "decryptMs": 419,
       "tamperRejected": true
     }
   ],

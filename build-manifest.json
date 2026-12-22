@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.46-local-dev",
+  "version": "62.7.0-rc3.47-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -23,8 +23,8 @@
     },
     {
       "path": "app/app.mjs",
-      "bytes": 85784,
-      "sha256": "d134066bb8c793930bcc9e25f41b597745d543fbfc512f727d13ad8dba2001d5"
+      "bytes": 88755,
+      "sha256": "02e8ce2e957bef6055678a7a396955adb210d40ffa37e51a57b0754f8be955c2"
     },
     {
       "path": "app/app.webmanifest",
@@ -69,7 +69,7 @@
     {
       "path": "app/index.html",
       "bytes": 9430,
-      "sha256": "8604712dad24001c125af326a5d80858a0d4bdafd89ceb5477db537e844b4e7c"
+      "sha256": "506242219397e5d3c4c5f44e2fef1d7f0d619297035a15cbb3d1a8209c6592ec"
     },
     {
       "path": "app/move-data.mjs",
@@ -78,18 +78,18 @@
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 6597,
-      "sha256": "f34c5dfa8a70d9c53a5a61f71174700616f39ffcb9c62d1470a2f7e2b0d04107"
+      "bytes": 6622,
+      "sha256": "0ffe640129fca8ce4b5d11faba64e8d458b0b1c43c3d78532aecc78fa65c86da"
     },
     {
       "path": "app/offline.mjs",
-      "bytes": 944,
-      "sha256": "7364cc768806bdfcbf7fb3ec07f5f98317bd3d5bed63f8718b9cfaafe24c6302"
+      "bytes": 1637,
+      "sha256": "e21ec62662ece83e8826fa8b6e75819c335de3795247b6be65b5527cac3ac617"
     },
     {
       "path": "app/ui.css",
-      "bytes": 23340,
-      "sha256": "96764d340d0043e18d882320ceeb49aa7fa0a1fc08c54fb46a5fe0107c3ebe3f"
+      "bytes": 23667,
+      "sha256": "5813eb6b2a6de08ffaa75be9c196427e831af94d4bdbe666bc3f5958a19939f2"
     },
     {
       "path": "src/association-import.mjs",

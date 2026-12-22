@@ -21,7 +21,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/candidate"
           cp -r app src build-manifest.json README.txt "$RUNNER_TEMP/candidate/"
           node core62/scripts/verify-local-release.mjs "$RUNNER_TEMP/candidate"
-          echo "c6a6030c58757e3bee55f421295a0c087cdb26c251771e6117b882a27fa98a05  build-manifest.json" | sha256sum -c -
+          echo "ab8d641fd67e90233cc2dc41c42cfcb3d68defae9ae7fdb860e0310e9afd113e  build-manifest.json" | sha256sum -c -
           grep -F './app/index.html' index.html
           grep -F '../app/index.html' legacy-61.8.1/index.html
           node --check sw.js
