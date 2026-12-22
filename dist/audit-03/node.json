@@ -1,0 +1,50 @@
+{
+  "runtime": "v22.24.0",
+  "scope": "isolated production modules; synthetic search rows and mocked save; no device or IndexedDB claim",
+  "search": [
+    {
+      "query": "",
+      "rows": 20000,
+      "repetitions": 20,
+      "medianMs": 5,
+      "p95Ms": 13,
+      "maxMs": 32
+    },
+    {
+      "query": "قهوة 123",
+      "rows": 20000,
+      "repetitions": 20,
+      "medianMs": 58,
+      "p95Ms": 95,
+      "maxMs": 99
+    },
+    {
+      "query": "not found",
+      "rows": 20000,
+      "repetitions": 20,
+      "medianMs": 56,
+      "p95Ms": 66,
+      "maxMs": 70
+    }
+  ],
+  "backup": [
+    {
+      "bytes": 1048576,
+      "encryptMs": 161,
+      "decryptMs": 163,
+      "tamperRejected": true
+    },
+    {
+      "bytes": 8388608,
+      "encryptMs": 423,
+      "decryptMs": 434,
+      "tamperRejected": true
+    }
+  ],
+  "autosave": {
+    "requests": 20000,
+    "writes": 2,
+    "peakConcurrent": 1,
+    "latestRevision": 20000
+  }
+}

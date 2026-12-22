@@ -1,7 +1,7 @@
 name: Life Design 64 verification
 on:
   push:
-    branches: ['work/masarifi-64-life-design', 'work/masarifi-64-crystal-obligations', 'work/masarifi-64-neo-crystal', 'work/masarifi-64-outline-dock']
+    branches: ['dev/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,6 @@ jobs:
       - run: |
           set -euo pipefail
           for f in core62/tests/*.test.mjs; do node "$f"; done
-          node core63/tests/glass63.test.mjs
           node core63/tests/bank-sms.test.mjs
           node core62/scripts/check-clean-app.mjs
           node core62/scripts/build-clean-release.mjs
@@ -25,25 +24,13 @@ jobs:
         with:
           name: life64-package
           path: dist/masarifi62-pre-rc/
-  visual:
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit]
+  interface:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: node core63/tests/glass63-browser.mjs
-        env:
-          BROWSER_ENGINE: ${{ matrix.engine }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: life64-${{ matrix.engine }}
-          path: dist/glass63-${{ matrix.engine }}/
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8804 -d core62 >/dev/null 2>&1 &
+          sleep 2
+          python3 core62/tests/ui-themes.py

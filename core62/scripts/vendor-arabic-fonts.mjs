@@ -6,21 +6,6 @@ import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 const entries=[
   [
-    "Tajawal-Regular.ttf",
-    "d23d25b8b68db86d5b727d181c2008fd874216eb",
-    60364
-  ],
-  [
-    "Tajawal-Bold.ttf",
-    "71e1488e90215abcc8aedc541d94a2bcbec574f3",
-    59988
-  ],
-  [
-    "Cairo-Variable.ttf",
-    "25641b1c828857698457bcd9f5a102616b4e8033",
-    599548
-  ],
-  [
     "IBMPlexSansArabic-Regular.ttf",
     "e779068718b9801b809605b2bf3067121cce524c",
     235924
@@ -29,16 +14,6 @@ const entries=[
     "IBMPlexSansArabic-Bold.ttf",
     "211ff62d8d1778bff69a1b3a906b2ad1686564bc",
     246992
-  ],
-  [
-    "Tajawal-OFL.txt",
-    "76c01b50a1da8b3ae44a6f05c2e0d6ccb1cac5b9",
-    4464
-  ],
-  [
-    "Cairo-OFL.txt",
-    "f6e87d489b3f459dde4e0f457fdd63e1f39bfe67",
-    4473
   ],
   [
     "IBMPlexSansArabic-OFL.txt",

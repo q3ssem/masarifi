@@ -1,5 +1,5 @@
 import {financialDNA,anomalyHunter,decisionLab,smartAllocation} from "../src/intelligence.mjs";
-import {THEMES,themeTokens,buildDashboard,demoRows} from "../src/ui-model.mjs";
+import {THEMES,buildDashboard,demoRows} from "../src/ui-model.mjs";
 import {mergeThreeWay,newQueue,enqueue,acknowledge} from "../src/sync-guardian.mjs";
 const results=[];function check(name,f){try{if(f()!==true)throw Error("assertion");results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:String(e)});}}
 const rows=demoRows(),original=JSON.stringify(rows),d=financialDNA(rows,"2026-12");
@@ -11,9 +11,7 @@ check("duplicate fail closed",()=>financialDNA([rows[0],rows[0]],"2026-12").stat
 check("dashboard filter",()=>buildDashboard(rows,"2026-12","planned").rows.length===2);
 check("dashboard totals independent of filter",()=>buildDashboard(rows,"2026-12","planned").analysis.cents.confirmedIn===650000);
 check("invalid ledger hidden",()=>buildDashboard([rows[0],rows[0]],"2026-12").rows.length===0);
-check("eight active palettes",()=>THEMES.length===8&&new Set(THEMES.map(t=>t[0])).size===8);
-check("sixteen theme states",()=>THEMES.every(t=>["light","dark"].every(m=>Object.keys(themeTokens(t[0],m)).length===9)));
-check("semantic colors independent",()=>THEMES.every(t=>themeTokens(t[0],"light")["--negative"]==="#9a2433"));
+check("six themes, glass first",()=>THEMES.length===6&&new Set(THEMES.map(t=>t[0])).size===6&&THEMES[0][0]==="glass");
 const opt={openingMinor:388000,asOf:"2026-12-15",through:"2026-12-31"};
 const s=decisionLab(rows,opt,{date:"2026-12-18",costMinor:50000});
 check("decision delta",()=>s.deltaMinor===-50000&&s.scenario.closingMinor===358000);

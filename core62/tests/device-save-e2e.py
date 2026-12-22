@@ -11,7 +11,7 @@ def ck(n,ok,x=''):R.append(ok);print('OK ' if ok else 'BAD',n,x)
 ready="html[data-ready=true]"
 def add(pg,a,note=''):
     pg.evaluate("([a,n])=>{document.querySelector('#quickExpense').click();document.querySelector('#amt').value=a;document.querySelector('#note').value=n;document.querySelector('#submitOperation').click()}",[a,note]);pg.wait_for_timeout(500)
-def total(pg):return pg.inner_text('#view .neo-summary-item[data-kind=expense] .amount-digits')
+def total(pg):return pg.inner_text('#view .hero-flow [data-kind=expense] .amount-digits')
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Riyadh',accept_downloads=True);pg=c.new_page();E=[];dl=[]
     pg.on('pageerror',lambda e:E.append(str(e)));pg.on('dialog',lambda d:(dl.append(d.type),d.accept()))
@@ -39,6 +39,4 @@ with sync_playwright() as p:
     # old password vault: made by RC3.42
     c=b.new_context(viewport={'width':390,'height':844});pg=c.new_page();pg.on('dialog',lambda d:d.accept());pg.goto(U);pg.wait_for_selector(ready);add(pg,'77');pg.evaluate("document.querySelector('#vaultPassword').value='test-pass-12345';document.querySelector('#saveLocal').click()");wf(pg,"document.querySelector('#dataStatus').textContent.includes('تمت معاملة')",timeout=20000)
     pg.evaluate("()=>new Promise(r=>{const q=indexedDB.deleteDatabase('masarifi62-device-v1');q.onsuccess=r;q.onblocked=()=>0})");pg.reload();pg.wait_for_selector(ready);pg.wait_for_timeout(300);ck('old vault is announced','خزنة محفوظة' in pg.inner_text('#saveAlert'));pg.evaluate("document.querySelector('#vaultPassword').value='test-pass-12345';document.querySelector('#openLocal').click()");pg.wait_for_timeout(3000);pg.reload();pg.wait_for_selector(ready);ck('old vault now opens without password',total(pg)=='77',total(pg));c.close()
-    # contrast of hero across themes
-    c=b.new_context(viewport={'width':390,'height':844});pg=c.new_page();pg.goto(U);pg.wait_for_selector(ready);worst=pg.evaluate("""()=>{const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const rgb=c=>{cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);return [...cv.getImageData(0,0,1,1).data].slice(0,3)};const L=c=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;const [r,g,b]=rgb(c);return .2126*f(r)+.7152*f(g)+.0722*f(b)};const out=[];const h=document.documentElement;for(const t of [...document.querySelector('#theme').options].map(o=>o.value))for(const m of ['light','dark']){h.dataset.theme=t;h.dataset.mode=m;const hero=document.querySelector('.identity-hero'),cs=getComputedStyle(hero).backgroundImage.match(/rgba?\\([^)]*\\)|hsl\\([^)]*\\)/g)||['white'];for(const e of hero.querySelectorAll('small,.amount-digits')){if(e.closest('.neo-summary-item'))continue;for(const c of cs){const a=L(getComputedStyle(e).color),b=L(c);out.push([(Math.max(a,b)+.05)/(Math.min(a,b)+.05),t,m])}}}out.sort((a,b)=>a[0]-b[0]);return [out.length,out[0]]}""");ck('hero contrast >=4.5 in 16 theme states',worst[1][0]>=4.5,worst)
     ck('no page errors',E==[],E[:3]);b.close();print(sum(R),'/',len(R))

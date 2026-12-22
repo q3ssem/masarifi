@@ -13,7 +13,7 @@ try{
  const copy=join(root,"negative");
  async function rejects(label,mutate){await rm(copy,{recursive:true,force:true});await cp(original,copy,{recursive:true});await mutate(copy);await assert.rejects(verifyLocalRelease(copy),undefined,label);console.log("Rejected: "+label);}
  await rejects("modified asset",async p=>{const file=join(p,"app/app.mjs");const b=await readFile(file);b[0]^=1;await writeFile(file,b);});
- await rejects("missing asset",p=>unlink(join(p,"app/app.mjs")));await rejects("missing local font",p=>unlink(join(p,"app/Tajawal-Regular.ttf")));
+ await rejects("missing asset",p=>unlink(join(p,"app/app.mjs")));await rejects("missing local font",p=>unlink(join(p,"app/IBMPlexSansArabic-Regular.ttf")));
  await rejects("unlisted asset",p=>writeFile(join(p,"app/unlisted.mjs"),"export {};"));
  async function modify(p,change){const file=join(p,"build-manifest.json"),m=JSON.parse(await readFile(file,"utf8"));change(m);await writeFile(file,JSON.stringify(m));}
  await rejects("duplicate manifest path",p=>modify(p,m=>m.assets.push(m.assets[0])));
