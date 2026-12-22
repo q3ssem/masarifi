@@ -1,4 +1,5 @@
 import {setupDeviceAutosave} from "./device-autosave.mjs";
+import {oldDataBackup} from "../src/old-data.mjs";
 import {createAutosave} from "../src/autosave.mjs";
 import {parseJournal} from "../src/journal.mjs";
 import {reportCSV,previewCSV} from "../src/reporting.mjs";
@@ -47,6 +48,10 @@ export function setupDataCenter({getSession,replaceSession,refresh,getPeriod,get
  $("applyImport").addEventListener("click",locked(async()=>{if(!preview||preview.base!==getSession()||preview.revision!==getSession().journalInfo().commands||preview.periodKey!==periodKey(getPeriod())||preview.file!==$("importFile").files[0]){status("المعاينة غير صالحة أو تغيرت الجلسة؛ أعد فحص الملف.");return;}if(preview.legacy&&!window.confirm("هذه معاينة للبيانات القديمة وليست ترحيلًا معتمدًا. استخدم بيانات الاختبار فقط. هل تريد فتح المعاينة في الجلسة الحالية؟"))return;if(!confirmReplacement())return;replaceSession(preview.session);preview=null;lastSaved=null;refresh();changed();status("تم الاستيراد، وينحفظ على الجهاز تلقائيًا.");}));
 
  $("undoReplace").addEventListener("click",async()=>{if(!window.confirm("ترجع للبيانات اللي كانت قبل آخر استيراد أو استبدال؟ بياناتك الحالية تنحفظ وتقدر ترجع لها بنفس الزر."))return;try{status(await device.undoReplace()?"رجعت البيانات السابقة وانحفظت على الجهاز.":"ما فيه بيانات سابقة للرجوع لها.");}catch{status("تعذر الرجوع للبيانات السابقة.");}update();});
- async function boot(){const ok=await device.boot();if(ok&&getSession().journalInfo().commands===0){try{const head=await (await getStore()).read();if(head)alertSave("عندك خزنة محفوظة بكلمة مرور من نسخة سابقة. افتحها مرة وحدة، وبعدها بياناتك تنحفظ تلقائيًا بدون كلمة مرور.");}catch{/* optional */}}else update();return ok;}
+ let oldStorage=null;try{oldStorage=window.localStorage;}catch{/* blocked */}
+ const old=oldDataBackup(oldStorage??{getItem:()=>null});
+ if(old.status==="FOUND"||old.status==="RAW"){$("oldData").hidden=false;$("oldDataInfo").textContent=(old.records===null?"فيه بيانات قديمة على هذا الجهاز.":"فيه "+old.records+" سجل من النسخة القديمة على هذا الجهاز.")+" ما ننقلها ولا نحذفها. احفظ منها ملفًا في iCloud Drive؛ الملف غير مشفر.";}
+ $("saveOldData").addEventListener("click",async()=>{const name="masarifi-old-data-"+new Date().toISOString().slice(0,10)+".json";try{const file=new File([old.text],name,{type:"application/json"});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});status("تأكد إن الملف انحفظ في المكان اللي اخترته.");return;}}catch(e){if(e?.name==="AbortError"){status("ألغيت الحفظ. بياناتك القديمة باقية على الجهاز.");return;}}download(name,old.text,"application/json");status("بدأ تنزيل ملف البيانات القديمة؛ تأكد إنه انحفظ.");});
+ async function boot(){const ok=await device.boot();if(ok&&getSession().journalInfo().commands===0){try{const head=await (await getStore()).read();if(head)alertSave("عندك خزنة محفوظة بكلمة مرور من نسخة سابقة. افتحها مرة وحدة، وبعدها بياناتك تنحفظ تلقائيًا بدون كلمة مرور.");}catch{/* optional */}}else update();if(ok&&(old.status==="FOUND"||old.status==="RAW")&&getSession().journalInfo().commands===0&&$("saveAlert").hidden)alertSave("بياناتك القديمة موجودة على هذا الجهاز. احفظ منها نسخة من صفحة النسخ الاحتياطي.");return ok;}
  return Object.freeze({changed,boot});
 }

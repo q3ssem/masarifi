@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {oldDataBackup} from "../src/old-data.mjs";
+import {previewLegacy} from "../src/legacy-import.mjs";
+const store=v=>({getItem:k=>k==="masarifi.v2"?v:null});
+assert.equal(oldDataBackup(store(null)).status,"NONE");
+assert.equal(oldDataBackup(store("{bad")).text,"{bad");
+assert.equal(oldDataBackup({getItem(){throw Error("blocked");}}).status,"UNAVAILABLE");
+const data={expenses:[{id:"e001",amount:45.5,date:"2026-12-01",cat:"food",note:"",ts:1}],incomes:[],insts:[],debts:[],goals:[],fixeds:[],budget:0,cats:null,cbud:{},rates:{},prefs:{}};
+const r=oldDataBackup(store(JSON.stringify(data)));assert.deepEqual([r.status,r.records],["FOUND",1]);
+assert.deepEqual(JSON.parse(r.text).expenses,data.expenses);
+assert.equal(previewLegacy(r.text,{asOf:"2026-12-22"}).status,"IMPORT_PREVIEW");
+console.log("Old device data: read-only export in the legacy backup format, damaged and blocked storage passed.");

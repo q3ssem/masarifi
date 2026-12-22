@@ -17,13 +17,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD:legacy-61.8.1)" = "c3579374d3349a4ecc45420a6248baf8e050948e"
+          test "$(ls legacy-61.8.1 | xargs)" = "index.html sw.js"
           mkdir -p "$RUNNER_TEMP/candidate"
           cp -r app src build-manifest.json README.txt "$RUNNER_TEMP/candidate/"
           node core62/scripts/verify-local-release.mjs "$RUNNER_TEMP/candidate"
-          echo "fbce4356aadd422cae77697d09794235fe184cc437d8514a72cf6a516bb3a725  build-manifest.json" | sha256sum -c -
+          echo "2af7812406cfe2354222e2ff2bd7ef5fef8077464955de543df12b2458d34ccc  build-manifest.json" | sha256sum -c -
           grep -F './app/index.html' index.html
-          grep -F './legacy-61.8.1/index.html' index.html
+          grep -F '../app/index.html' legacy-61.8.1/index.html
           node --check sw.js
           node --check launch.mjs
           node core62/scripts/build-clean-release.mjs "$RUNNER_TEMP/rebuilt"

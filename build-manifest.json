@@ -73,8 +73,8 @@
     },
     {
       "path": "app/data-center.mjs",
-      "bytes": 16836,
-      "sha256": "1eeb86c699e27ecbaf9f897c37c08baa5e772a49f517195e03c244c2168513a4"
+      "bytes": 18346,
+      "sha256": "3df8836ae52faae9c1c722c5135f9b12d68bd3f313a6777e4cdafcecf5ad27ff"
     },
     {
       "path": "app/device-autosave.mjs",
@@ -108,8 +108,8 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 13941,
-      "sha256": "264c197198848bef52d11973bb40290cf8865a8ed37359dc06dd2053f518d912"
+      "bytes": 14143,
+      "sha256": "ff70adf945a98cd2503dc0b7efdf64b63cd20357f0d6543abab04dbf467b89d3"
     },
     {
       "path": "app/neo-crystal.css",
@@ -118,8 +118,8 @@
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 7245,
-      "sha256": "fa5671b6b6e57485ed1c92a4bf980968584bd1ebe75a59fbf9db080a96990224"
+      "bytes": 7350,
+      "sha256": "9a020188f424b4f0cca4987831694b913cdd228ab570811b7ab6dc53716200bb"
     },
     {
       "path": "app/offline.mjs",
@@ -215,6 +215,11 @@
       "path": "src/money.mjs",
       "bytes": 843,
       "sha256": "5f75197d668e6135cd250bd1353f91baf44b367cae7e6b43ef7876785cfa128f"
+    },
+    {
+      "path": "src/old-data.mjs",
+      "bytes": 854,
+      "sha256": "ab2a92eee18edb392c4e3aa81bb4a31f9840b0a9dd8ef7094ada6ca282c53056"
     },
     {
       "path": "src/planning.mjs",

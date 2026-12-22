@@ -34,3 +34,5 @@ Raised floating dock with thin outline icons, no opaque active-icon fill, subtle
 ## RC3.44 — rebuild phases 1–3 (dev branch, not published)
 Phase 1: legacy 61.8.2 fixes installment share (this month's dues over usual monthly income, BNPL included) and average daily spend (real history days, one rare large purchase left out). Phase 2: every accepted operation is encrypted with a non-extractable device key and saved without a password; generation check across tabs, previous-save fallback, one-step undo for imports, explicit alerts on failure. The key is stored on the same device, so it does not protect an unlocked phone. Phase 3: usual spending enters the forecast, spendable-today card, budget overrun shown, category names replace record ids, hero contrast fixed.
 Open: physical iPhone, WebKit, journal compaction beyond 20,000 operations, phases 4–7.
+
+Published to main with owner approval. The 61.x app is retired from the site: its folder now only redirects, stored data is untouched, and Backup offers a read-only export of it. RC3.42 stays reachable as commit ec31c1b.
