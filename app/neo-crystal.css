@@ -133,3 +133,10 @@ html[data-style="glass"] .dock-option small{font-size:12px;color:var(--muted)}
 html[data-motion="off"] #dockToggle svg{transition:none!important}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){html[data-style="glass"][data-layout="classic"] :is(#dockShell #nav,#dockToggle){background:var(--g-opaque);box-shadow:none}}
 @media print{#dockShell{display:none!important}}
+
+/* RC3.44 — the jewel hero was overridden by glass63's :is(...) list (which carries an id's specificity), leaving white text on a pale card. */
+html[data-style="glass"][data-layout="classic"] #view .identity-hero{background:linear-gradient(135deg,var(--neo-jewel1),var(--neo-jewel2) 63%,var(--neo-jewel3));color:#fff}
+html[data-style="glass"][data-layout="classic"] #view .identity-hero :is(small,.hero-label,.hero-foot,.hero-total,.hero-subtotal){color:#fff}
+html[data-style="glass"][data-layout="classic"] #view .identity-hero .hero-total.negative{color:#ffd9df}
+.available-today{display:grid;gap:4px;padding:16px;margin-bottom:12px}.available-today .available-value{font-size:clamp(28px,9vw,38px);font-weight:700;line-height:1.3}.available-today[data-state="short"] .available-value{color:var(--negative)}
+@media print{html[data-style="glass"][data-layout="classic"] #view .identity-hero{background:#fff;color:#111}html[data-style="glass"][data-layout="classic"] #view .identity-hero :is(small,.hero-label,.hero-foot,.hero-total,.hero-subtotal){color:#111}}

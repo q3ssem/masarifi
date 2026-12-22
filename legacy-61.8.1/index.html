@@ -2848,7 +2848,7 @@ var incShow = state.sel ? incs.filter(function (e) { return e.date === state.sel
   function setHtml(sel, h) { if (htmlCache[sel] === h) return; htmlCache[sel] = h; var el = $(sel); if (el) el.innerHTML = h; }
   function isStandalone() { try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
-  var APP_VER = '61.8.1';
+  var APP_VER = '61.8.2';
   function aboutHtml() {
     var n = state.expenses.length + state.incomes.length, f = lsGet('masarifi.first');
     return '<div class="about"><div class="ab-logo"><img src="icon-180.png" alt="" onerror="this.style.display=\'none\'"></div><b class="ab-n">مصاريف</b><small>النسخة ' + APP_VER + '</small></div>' +
@@ -5001,10 +5001,14 @@ var incShow = state.sel ? incs.filter(function (e) { return e.date === state.sel
   function T2(a, e) { return LANG === 'en' ? e : a; }
 
   /* ---------- installments share of income (beta) ---------- */
+  /* 61.8.2: this month's dues only (overdue months excluded), against the usual monthly income rather than a part-month figure. */
   function instShare() {
-    var t = new Date(), A = analystText(t.getFullYear(), t.getMonth()), bn = r2(A.fx.filter(function (e) { return e.bnin; }).reduce(function (s, e) { return s + e.amount; }, 0)), inc = A.inc, src = 'هالشهر';
-    if (!(inc > 0)) { var s = 0, c = 0; for (var i = 1; i <= 3; i++) { var d = new Date(t.getFullYear(), t.getMonth() - i, 1), k = ymStr(d), v = allIncomes().filter(function (e) { return e.date.indexOf(k) === 0; }).reduce(function (q, e) { return q + e.amount; }, 0); if (v > 0) { s += v; c++; } } inc = c ? r2(s / c) : 0; src = 'متوسط آخر الشهور'; }
-    var com = r2(A.cmT + bn); return { com: com, inc: inc, src: src, p: inc > 0 ? Math.round(com / inc * 100) : null };
+    var t = new Date(), y = t.getFullYear(), m = t.getMonth(), from = fixedKey(y, m) + '-01', s = 0, c = 0;
+    var com = r2(moneyOutMonth(y, m).concat(plannedCommitmentsMonth(y, m).filter(function (e) { return e.date >= from; })).filter(function (e) { return e.jm || e.debt || e.inst || e.bnpl; }).reduce(function (q, e) { return q + e.amount; }, 0));
+    var incomeOf = function (d) { var k = ymStr(d); return allIncomes().filter(function (e) { return e.date.indexOf(k) === 0; }).reduce(function (q, e) { return q + e.amount; }, 0); };
+    for (var i = 1; i <= 3; i++) { var v = incomeOf(new Date(y, m - i, 1)); if (v > 0) { s += v; c++; } }
+    var now = incomeOf(new Date(y, m, 1)), inc = c ? r2(s / c) : r2(now), src = c ? 'متوسط آخر الشهور' : 'هالشهر';
+    return { com: com, inc: inc, src: src, p: inc > 0 ? Math.round(com / inc * 100) : null };
   }
   function instShareHtml() {
     var S = instShare(); if (S.p == null || !(S.com > 0)) return '';
@@ -5110,16 +5114,23 @@ var incShow = state.sel ? incs.filter(function (e) { return e.date === state.sel
     return ev.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
   }
 
+  /* 61.8.2: averages divide by the days that really have history, and one rare large purchase is left out. */
+  function firstSpendDay(end) { var f = ''; state.expenses.forEach(function (e) { if (e && parseYMD(e.date) && e.date <= end && (!f || e.date < f)) f = e.date; }); return f; }
+  function rareSpend(from, end) {
+    var l = state.expenses.filter(function (e) { return e && parseYMD(e.date) && e.date >= from && e.date <= end && +e.amount > 0; }), out = Object.create(null); if (l.length < 8) return out;
+    var a = l.map(function (e) { return +e.amount; }).sort(function (x, y) { return x - y; }), med = a[a.length >> 1], tot = a.reduce(function (s, v) { return s + v; }, 0);
+    l.forEach(function (e) { if (+e.amount > med * 8 && +e.amount > tot * 0.2) out[e.id] = 1; }); return out;
+  }
   function spendProfile(asOf) {
     var td = asOf || midnight(), end = ymd(addDays(td, -1));
     var start30 = ymd(addDays(td, -30)), start90 = ymd(addDays(td, -90));
-    var s30 = 0, s90 = 0, n30 = 0, n90 = 0, days30 = Object.create(null), days90 = Object.create(null);
+    var s30 = 0, s90 = 0, n30 = 0, n90 = 0, days30 = Object.create(null), days90 = Object.create(null), rare = rareSpend(start90, end), first = firstSpendDay(end), span = first ? dayDiff(parseYMD(first), parseYMD(end)) + 1 : 0;
     state.expenses.forEach(function (e) {
-      if (!e || !parseYMD(e.date) || e.date > end || !(+e.amount > 0)) return;
+      if (!e || !parseYMD(e.date) || e.date > end || !(+e.amount > 0) || rare[e.id]) return;
       if (e.date >= start90) { s90 += +e.amount; n90++; days90[e.date] = 1; }
       if (e.date >= start30) { s30 += +e.amount; n30++; days30[e.date] = 1; }
     });
-    var a30 = r2(s30 / 30), a90 = r2(s90 / 90), active30 = Object.keys(days30).length, active90 = Object.keys(days90).length;
+    var a30 = r2(s30 / Math.min(30, Math.max(7, span))), a90 = r2(s90 / Math.min(90, Math.max(7, span))), active30 = Object.keys(days30).length, active90 = Object.keys(days90).length;
     var avg = active30 >= 7 && n30 >= 8 ? (a30 * 0.7 + a90 * 0.3) : active90 >= 10 && n90 >= 12 ? a90 : a30;
     var level = active30 >= 14 && n30 >= 18 ? 'جيدة' : active90 >= 8 && n90 >= 10 ? 'متوسطة' : 'قليلة';
     return { avg: r2(avg), avg30: a30, avg90: a90, total30: r2(s30), total90: r2(s90), count30: n30, count90: n90, active30: active30, active90: active90, level: level, start30: start30, start90: start90, end: end };
@@ -5344,9 +5355,10 @@ var incShow = state.sel ? incs.filter(function (e) { return e.date === state.sel
   /* forecast range */
   function spendRates() {
     var td = midnight(), days = [], sums = [], i, s;
-    for (i = 1; i <= 63; i++) days.push(0);
-    var f = ymd(addDays(td, -63)); state.expenses.forEach(function (e) { if (e.date >= f && e.date < ymd(td)) { var d = dayDiff(parseYMD(e.date), td) - 1; if (d >= 0 && d < 63) days[d] += e.amount; } });
-    for (i = 0; i + 7 <= 63; i++) { s = 0; for (var j = 0; j < 7; j++) s += days[i + j]; sums.push(s / 7); }
+    var end = ymd(addDays(td, -1)), first = firstSpendDay(end), N = first ? Math.min(63, Math.max(7, dayDiff(parseYMD(first), td))) : 63;
+    for (i = 1; i <= N; i++) days.push(0);
+    var f = ymd(addDays(td, -N)), rare = rareSpend(f, end); state.expenses.forEach(function (e) { if (e.date >= f && e.date < ymd(td) && !rare[e.id]) { var d = dayDiff(parseYMD(e.date), td) - 1; if (d >= 0 && d < N) days[d] += e.amount; } });
+    for (i = 0; i + 7 <= N; i++) { s = 0; for (var j = 0; j < 7; j++) s += days[i + j]; sums.push(s / 7); }
     sums.sort(function (a, b) { return a - b; });
     var q = function (p) { return sums.length ? sums[Math.min(sums.length - 1, Math.floor(p * sums.length))] : 0; };
     return { lo: r2(q(0.15)), hi: r2(q(0.85)) };

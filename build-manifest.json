@@ -1,5 +1,5 @@
 {
-  "version": "62.7.0-rc3.42-local-dev",
+  "version": "62.7.0-rc3.44-local-dev",
   "entry": "app/index.html",
   "releaseAuthorized": false,
   "legacyMigrationComplete": false,
@@ -53,8 +53,8 @@
     },
     {
       "path": "app/app.mjs",
-      "bytes": 95879,
-      "sha256": "95f6b25b1f64025a241e2e6b58863da7d0435df7786ca747f6e14f01357d6ea5"
+      "bytes": 99559,
+      "sha256": "ab7abab249ef4995594e7e727b336f8567157a02daf95af3af18861985ee2bd2"
     },
     {
       "path": "app/app.webmanifest",
@@ -73,8 +73,13 @@
     },
     {
       "path": "app/data-center.mjs",
-      "bytes": 14514,
-      "sha256": "cd5355d7ea4513c089ddbb1319b7bfd0a26bf8e6dab3994ca06f57f137cfdd02"
+      "bytes": 16836,
+      "sha256": "1eeb86c699e27ecbaf9f897c37c08baa5e772a49f517195e03c244c2168513a4"
+    },
+    {
+      "path": "app/device-autosave.mjs",
+      "bytes": 2863,
+      "sha256": "f15834cf4e72ebb5bf39c941b4290d5edc1978f90d832bff6863aab284252932"
     },
     {
       "path": "app/dock-motion.mjs",
@@ -103,18 +108,18 @@
     },
     {
       "path": "app/index.html",
-      "bytes": 13804,
-      "sha256": "071de5db6f2e7f5493d698a9933dab387a351ad43c2ba75a9194a25f3a261b4a"
+      "bytes": 13941,
+      "sha256": "264c197198848bef52d11973bb40290cf8865a8ed37359dc06dd2053f518d912"
     },
     {
       "path": "app/neo-crystal.css",
-      "bytes": 19861,
-      "sha256": "16dd49d01ab00ba74468eb60c901d5c4c46efde2fe4203d8cf3ada307e0b8e0a"
+      "bytes": 20925,
+      "sha256": "fd104c3d014fbbe04cb8f112f1936779756f41b7871b304adf46daf26db72054"
     },
     {
       "path": "app/offline-worker.mjs",
-      "bytes": 6916,
-      "sha256": "d833bd97510f797f6741d0b402afc2712565fc524be972546f4e196ee5847398"
+      "bytes": 7245,
+      "sha256": "fa5671b6b6e57485ed1c92a4bf980968584bd1ebe75a59fbf9db080a96990224"
     },
     {
       "path": "app/offline.mjs",
@@ -142,9 +147,19 @@
       "sha256": "ebbe20b98a742799453ee923e43494defab3c442568f771c33745a4d498364a2"
     },
     {
+      "path": "src/daily-spend.mjs",
+      "bytes": 3255,
+      "sha256": "abd535d8f26a439cc33d01c626d65af06f6b3de7f205b3438b5e5677070958ca"
+    },
+    {
       "path": "src/debt-planning.mjs",
       "bytes": 2000,
       "sha256": "bdb12ef39e1a4b75dd238eca8672d70ccc9d767759909d0c684a7aeac965eed5"
+    },
+    {
+      "path": "src/device-vault.mjs",
+      "bytes": 3480,
+      "sha256": "dbf2fc09444e1f8d65605a411e5296f14a3bae2bbbc985810abf97981b12fbe3"
     },
     {
       "path": "src/domain.mjs",
@@ -193,8 +208,8 @@
     },
     {
       "path": "src/life-model.mjs",
-      "bytes": 5134,
-      "sha256": "0d769a84e22499cf2b0d55befa5ca836c2df73389b5c0ef7919980d1f05a6653"
+      "bytes": 5177,
+      "sha256": "65b266d7a85529e0c270e06b76fee101d526f8ee95f395bb349314252c7236cf"
     },
     {
       "path": "src/money.mjs",
